@@ -1,0 +1,18 @@
+# dados pessoais e de assinantes: nunca no git
+privado/
+subs.json
+estado.json
+fila.json
+candidatos.json
+email_*.txt
+!email_modelo_*.txt
+levantamento.md
+ana-cristina-sommer/
+jose-antonio-ferreira/
+natan-smaniotto/
+planos-aventuras/
+__pycache__/
+
+# Telemetria local e trava do configurador
+ia-execucoes.jsonl
+auto/ia.lock
