@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Escolhe a próxima matéria a virar episódio e a reserva (status em_producao). Sem IA: regras do PLANO.md.
+"""Escolhe a prÃ³xima matÃ©ria a virar episÃ³dio e a reserva (status em_producao). Sem IA: regras do PLANO.md.
 
-- pendente, relato ≥ 250 palavras, com álbum; álbum com ≥ 12 fotos em al1/ (conferido no B2 na hora);
-- não assinante: no máximo 1 vídeo por pessoa (ninguém da matéria pode já ter aparecido);
+- pendente, relato â‰¥ 250 palavras, com Ã¡lbum; Ã¡lbum com â‰¥ 12 fotos em al1/ (conferido no B2 na hora);
+- nÃ£o assinante: no mÃ¡ximo 1 vÃ­deo por pessoa (ninguÃ©m da matÃ©ria pode jÃ¡ ter aparecido);
 - assinante: 2 em cada 8 (regra de 10/10 adaptada aos 8 por dia de 12/10), se houver;
-- varia o assunto: evita a área dos 3 últimos episódios.
-Saída (stdout): JSON da tarefa {n, idmat, album, slug, notificar, pasta, assunto, area}. Sem candidato: sai 3.
-Uso: escolhe.py [--seco]   (--seco: só mostra, não reserva)
+- varia o assunto: evita a Ã¡rea dos 3 Ãºltimos episÃ³dios.
+SaÃ­da (stdout): JSON da tarefa {n, idmat, album, slug, notificar, pasta, assunto, area}. Sem candidato: sai 3.
+Uso: escolhe.py [--seco]   (--seco: sÃ³ mostra, nÃ£o reserva)
 """
 import json
 import os
@@ -19,9 +19,9 @@ from glob import glob
 
 D = os.path.dirname(os.path.abspath(__file__))
 P = f"{D}/privado"
-RCLONE = os.path.expanduser("~/projetos/inemabk/rclone/rclone")
+RCLONE = os.path.expanduser("~/projetos/ARCKHÉbk/rclone/rclone")
 OUT = os.path.expanduser("~/projetos/output")
-DISCO = "/mnt/hd8t/memorias-aventura"  # / vive em 98%: episódio novo mora no HD de 8 TB, com link em output/
+DISCO = "/mnt/hd8t/memorias-aventura"  # / vive em 98%: episÃ³dio novo mora no HD de 8 TB, com link em output/
 NEI = 4819
 MIN_FOTOS = 12
 USADOS = ("feito", "produzido", "em_producao")
@@ -48,7 +48,7 @@ def proximo_n(cands):
 
 
 def fotos(album):
-    r = subprocess.run([RCLONE, "lsf", f"b2:inemaaventura/albuns/{album}/al1/"],
+    r = subprocess.run([RCLONE, "lsf", f"b2:ARCKHÉaventura/albuns/{album}/al1/"],
                        capture_output=True, text=True, timeout=180)
     if r.returncode != 0:
         return -1
@@ -72,7 +72,7 @@ def main():
         return not ({p["idf"] for p in c.get("pessoas", [])} - {NEI}) & pessoas_usadas
 
     elegiveis = [c for c in cands if ok(c)]
-    # relato mais rico primeiro; dentro disso, área diferente das últimas
+    # relato mais rico primeiro; dentro disso, Ã¡rea diferente das Ãºltimas
     elegiveis.sort(key=lambda c: (not (quer_assinante and c.get("assinante")),
                                   c.get("area") in areas_recentes, -min(c.get("palavras", 0), 2500)))
     for c in elegiveis[:60]:

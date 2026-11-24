@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
-"""Inventário das matérias do acervo com relato e fotos (critério do PLANO.md).
-1) exporta do D1 as matérias com álbum → privado/materias_album.json
-2) baixa cada matéria do B2 público, tira o texto padrão do INEMA e conta as palavras do relato
-   → privado/inventario.jsonl (retomável: pula o que já foi medido); guarda o texto das que passam
+"""InventÃ¡rio das matÃ©rias do acervo com relato e fotos (critÃ©rio do PLANO.md).
+1) exporta do D1 as matÃ©rias com Ã¡lbum â†’ privado/materias_album.json
+2) baixa cada matÃ©ria do B2 pÃºblico, tira o texto padrÃ£o do ARCKHÉ e conta as palavras do relato
+   â†’ privado/inventario.jsonl (retomÃ¡vel: pula o que jÃ¡ foi medido); guarda o texto das que passam
    do corte em privado/textos/<idmat>.txt
-Uso: inventario.py [exportar|medir|resumo]   (sem argumento = os três)"""
+Uso: inventario.py [exportar|medir|resumo]   (sem argumento = os trÃªs)"""
 import html, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import urllib.request
 
 D = os.path.dirname(os.path.abspath(__file__))
 P = f'{D}/privado'
-WORKER = os.path.expanduser('~/projetos/inemaonline/worker')
-B2 = 'https://f005.backblazeb2.com/file/inemaaventura/mat/idmat{:06d}.htm'
+WORKER = os.path.expanduser('~/projetos/ARCKHÉonline/worker')
+B2 = 'https://f005.backblazeb2.com/file/ARCKHÉaventura/mat/idmat{:06d}.htm'
 CORTE = 250
-PADRAO = [  # frases do texto padrão das pautas de fotos e do rodapé
-    r'O INEMA partiu de uma id[ée]ia.*?seu esporte!', r'Confira as fotos enviadas por[^.!]*[.!]',
-    r'Contatos com a Equipe INEMA:.*', r'Aconteceu \d+ \w+ \d{4}, Evento:[^.!]*[.!]',
-    r'Qualquer pessoa pode ser um colaborador.*?Upload[^.]*\.', r'Chamamos ent[ãa]o, COLABORADORES.*?compartilhar conosco\.',
+PADRAO = [  # frases do texto padrÃ£o das pautas de fotos e do rodapÃ©
+    r'O ARCKHÉ partiu de uma id[Ã©e]ia.*?seu esporte!', r'Confira as fotos enviadas por[^.!]*[.!]',
+    r'Contatos com a Equipe ARCKHÉ:.*', r'Aconteceu \d+ \w+ \d{4}, Evento:[^.!]*[.!]',
+    r'Qualquer pessoa pode ser um colaborador.*?Upload[^.]*\.', r'Chamamos ent[Ã£a]o, COLABORADORES.*?compartilhar conosco\.',
 ]
 
 
 def d1(sql):
-    r = subprocess.run(['npx', 'wrangler', 'd1', 'execute', 'inemaonline', '--remote', '--json', '--command', sql],
+    r = subprocess.run(['npx', 'wrangler', 'd1', 'execute', 'ARCKHÉonline', '--remote', '--json', '--command', sql],
                        cwd=WORKER, capture_output=True, text=True, timeout=300)
     return json.loads(r.stdout)[0]['results']
 
@@ -40,12 +40,12 @@ def exportar():
 
 def texto(idmat):
     raw = urllib.request.urlopen(B2.format(idmat), timeout=30).read().decode('latin-1', 'replace')
-    if 'Ã' in raw:  # página já em utf-8
+    if 'Ãƒ' in raw:  # pÃ¡gina jÃ¡ em utf-8
         raw = raw.encode('latin-1', 'replace').decode('utf-8', 'replace')
     raw = re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', ' ', raw)
     t = html.unescape(re.sub(r'(?s)<[^>]+>', '\n', raw))
     t = re.sub(r'[ \t\r]+', ' ', t)
-    linhas = [l.strip() for l in t.split('\n') if len(l.strip()) > 60]  # menus e rótulos são curtos
+    linhas = [l.strip() for l in t.split('\n') if len(l.strip()) > 60]  # menus e rÃ³tulos sÃ£o curtos
     corpo = '\n'.join(linhas)
     for p in PADRAO:
         corpo = re.sub(p, ' ', corpo, flags=re.S | re.I)
@@ -84,13 +84,13 @@ def resumo():
         r = json.loads(l)
         med[r['idmat']] = r
     ok = [r for r in med.values() if r.get('palavras', 0) >= CORTE]
-    print('medidas', len(med), '| erros', sum('erro' in r for r in med.values()), f'| ≥{CORTE} palavras', len(ok))
+    print('medidas', len(med), '| erros', sum('erro' in r for r in med.values()), f'| â‰¥{CORTE} palavras', len(ok))
 
 
 
 def pessoas():
-    """Liga as matérias que passaram do corte às pessoas (materias_pessoas → pessoas → contacts) e marca assinante ativo.
-    Saída: privado/candidatos.json (e-mail fica só aqui, fora do git)."""
+    """Liga as matÃ©rias que passaram do corte Ã s pessoas (materias_pessoas â†’ pessoas â†’ contacts) e marca assinante ativo.
+    SaÃ­da: privado/candidatos.json (e-mail fica sÃ³ aqui, fora do git)."""
     med = {}
     for l in open(f'{P}/inventario.jsonl'):
         r = json.loads(l)

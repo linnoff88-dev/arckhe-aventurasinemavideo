@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Converte os planos yt-pubx do lives10 em planos do canal aventuras (INEMA Aventura, 10/10/2026).
-Mesmo título, descrição, tags e arte da thumb; troca a assinatura INEMA.CLUB pela do acervo e a categoria (19, viagens)."""
+"""Converte os planos yt-pubx do lives10 em planos do canal aventuras (ARCKHÉ Aventura, 10/10/2026).
+Mesmo tÃ­tulo, descriÃ§Ã£o, tags e arte da thumb; troca a assinatura ARCKHÉ AI pela do acervo e a categoria (19, viagens)."""
 import json, os, shutil
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -14,11 +14,11 @@ for ep, pasta in ORIG.items():
     sn = pl['youtube']['snippet']
     linhas = [l for l in sn['description'].split('\n') if 'Mais cursos abertos e gratuitos' not in l]
     sn['description'] = '\n'.join(linhas).rstrip()
-    if 'aventura.inema.club' not in sn['description']:
-        sn['description'] += '\n\nAcervo INEMA Aventura: https://aventura.inema.club'
-    sn['tags'] = list(dict.fromkeys('INEMA Aventura' if t == 'INEMA Agentes' else t for t in sn['tags']))
+    if 'aventura.ARCKHÉ AI' not in sn['description']:
+        sn['description'] += '\n\nAcervo ARCKHÉ Aventura: https://aventura.ARCKHÉ AI'
+    sn['tags'] = list(dict.fromkeys('ARCKHÉ Aventura' if t == 'ARCKHÉ Agentes' else t for t in sn['tags']))
     sn['categoryId'] = '19'
-    pl.update(canal='aventuras', canal_nome='INEMA Aventura', thumb=None)
+    pl.update(canal='aventuras', canal_nome='ARCKHÉ Aventura', thumb=None)
     dst = f'{D}/planos-aventuras/{ep}'
     os.makedirs(dst, exist_ok=True)
     txt = json.dumps(pl, ensure_ascii=False, indent=2)

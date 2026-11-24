@@ -1,22 +1,22 @@
-﻿# aventurasinemavideo
+# aventurasARCKHÉvideo
 
-[![MemÃ³rias de Aventura](guia/assets/banner.jpg)](https://inematds.github.io/aventurasinemavideo/guia/)
+[![MemÃ³rias de Aventura](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/
 
 **ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
 
 ## O que Ã©
 
-O **aventurasinemavideo** Ã© o projeto que produz a sÃ©rie **MemÃ³rias de Aventura**. Ele pega matÃ©rias reais do acervo do INEMA Aventura (aventura.inema.club, de 2001 a 2012), com o relato e as fotos que os prÃ³prios aventureiros enviaram, e transforma cada uma num filme narrado de um a trÃªs minutos. Serve para quem viveu aquelas histÃ³rias e para quem gosta de aventura: os filmes saem de graÃ§a no canal [Aventuras INEMA](https://www.youtube.com/@aventurasinema) no YouTube. Para assistir, basta abrir o canal; o repositÃ³rio guarda as regras e o motor que monta os filmes.
+O **aventurasARCKHÉvideo** Ã© o projeto que produz a sÃ©rie **MemÃ³rias de Aventura**. Ele pega matÃ©rias reais do acervo do ARCKHÉ Aventura (aventura.ARCKHÉ AI, de 2001 a 2012), com o relato e as fotos que os prÃ³prios aventureiros enviaram, e transforma cada uma num filme narrado de um a trÃªs minutos. Serve para quem viveu aquelas histÃ³rias e para quem gosta de aventura: os filmes saem de graÃ§a no canal [Aventuras ARCKHÉ](https://www.youtube.com/@aventurasARCKHÉ) no YouTube. Para assistir, basta abrir o canal; o repositÃ³rio guarda as regras e o motor que monta os filmes.
 
 ## ðŸ“– Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/aventurasinemavideo/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/
 
 ## Como funciona
 
-Transforma os relatos e as fotos do acervo **INEMA Aventura** (aventura.inema.club, 2001â€“2012) em
+Transforma os relatos e as fotos do acervo **ARCKHÉ Aventura** (aventura.ARCKHÉ AI, 2001â€“2012) em
 filmes narrados da sÃ©rie **MemÃ³rias de Aventura**. Os filmes sÃ£o publicados no canal
-[Aventuras INEMA](https://www.youtube.com/@aventurasinema).
+[Aventuras ARCKHÉ](https://www.youtube.com/@aventurasARCKHÉ).
 
 Cada episÃ³dio parte de uma matÃ©ria real do acervo: o relato vira roteiro, as fotos do Ã¡lbum sÃ£o
 restauradas e ganham movimento (profundidade 2.5D, pilhas, faixas e mosaicos), e a narraÃ§Ã£o usa a
@@ -40,8 +40,8 @@ voz do Nei. O autor da histÃ³ria recebe o vÃ­deo por e-mail.
 | `montar_descricoes.py` | descriÃ§Ã£o completa no YouTube (narraÃ§Ã£o, registro, link da matÃ©ria) |
 | `enviar_email.py` | aviso por e-mail ao autor (Resend) |
 
-PublicaÃ§Ã£o no YouTube pelo [yt-pubx](https://github.com/inematds/yt-pubx) (`--canal aventuras`).
-Para autorizar um canal novo, veja o [passo a passo sem termos tÃ©cnicos](https://github.com/inematds/yt-pubx/blob/main/docs/autorizar-canal.md).
+PublicaÃ§Ã£o no YouTube pelo [yt-pubx](https://github.com/linnoff88-dev/yt-pubx) (`--canal aventuras`).
+Para autorizar um canal novo, veja o [passo a passo sem termos tÃ©cnicos](https://github.com/linnoff88-dev/yt-pubx/blob/main/docs/autorizar-canal.md).
 
 ## Dados pessoais
 
@@ -49,4 +49,4 @@ E-mails, lista de assinantes, estado da fila e textos dos e-mails ficam fora do 
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS - Marca Arckhe
+Projeto adaptado da comunidade ARCKHÉ TDS - Marca Arckhe
