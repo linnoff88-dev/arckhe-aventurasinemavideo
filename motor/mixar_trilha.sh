@@ -1,6 +1,6 @@
 #!/bin/bash
 # Trilha: "Acima das Nuvens" (abre) → "Rumo ao Horizonte" faixa 2 (miolo) → "Acima das Nuvens" faixa 2 (fecho),
-# em crossfade, sob a narração com ducking. Saída: trilha.wav (narração + música), duração da linha do tempo.
+# em crossfade, sob a narraçêo com ducking. Saída: trilha.wav (narraçêo + música), duraçêo da linha do tempo.
 set -e
 D=$(dirname "$(readlink -f "$0")"); cd "$D"
 M=~/projetos/output/musicas

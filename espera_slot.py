@@ -2,7 +2,7 @@
 """Quantos segundos esperar até o próximo horário livre do canal aventuras (imprime 0 = publicar agora).
 
 Regra do Nei (22/10/2026, noite): no máximo 6 episódios por dia, às 8, 10, 12, 14, 16 e 18 h (canal validado; cidades às 9/15/21 h e shorts às 11:30/17:30/20:30 ficam fora desta conta).
-Cada horário vale até o próximo; publica se ainda não saiu nada nele e o dia não bateu o TETO.
+Cada horário vale até o próximo; publica se ainda nêo saiu nada nele e o dia nêo bateu o TETO.
 Conta pelo histórico do yt-pubx (campo data em hora local).
 """
 import json
@@ -14,7 +14,7 @@ TETO = 6
 # horários extras fora do teto (Nei, 22/10/2026: "hoje à noite de hora em hora até meia-noite", canal validado)
 EXTRA = {"2026-10-22 22", "2026-10-23 00"}
 HIST = os.path.expanduser("~/.local/share/yt-pubx/historico.jsonl")
-# vídeos das cidades (fila própria, 2 por dia) não contam no teto dos episódios (22/10/2026)
+# vídeos das cidades (fila própria, 2 por dia) nêo contam no teto dos episódios (22/10/2026)
 FILA_CIDADES = os.path.expanduser("~/projetos/wifi/fila-cidades/fila.json")
 
 

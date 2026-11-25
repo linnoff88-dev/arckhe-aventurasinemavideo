@@ -1,7 +1,7 @@
 #!/bin/bash
 # Produtor contínuo da série Memórias de Aventura (pedido do Nei, 12/10/2026: "um runtime rodando sem parar").
-# Enquanto a fila de publicação tiver menos de ALVO episódios, escolhe a próxima matéria (escolhe.py, sem IA),
-# usa auto/ia.yaml (assinatura Claude/Codex) para seguir o PRODUZIR.md, passa o portão (verifica_ep.py) e põe na fila.
+# Enquanto a fila de publicaçêo tiver menos de ALVO episódios, escolhe a próxima matéria (escolhe.py, sem IA),
+# usa auto/ia.yaml (assinatura Claude/Codex) para seguir o PRODUZIR.md, passa o portêo (verifica_ep.py) e põe na fila.
 # Erro nunca para calado: avisa no bot v3 (regra de 12/10) e segue para a próxima matéria.
 # Unit: ~/.config/systemd/user/aventuras-produz.service (Restart=always).
 cd "$(dirname "$0")" || exit 1
@@ -10,17 +10,17 @@ AVISA="$HOME/projetos/wifi/scripts/avisa-v3.sh"
 FILA=privado/fila_publicar.txt
 LOG=privado/produz.log
 TAREFAS=privado/tarefas
-ALVO=${ALVO:-12}          # 2 dias de publicação adiantados (6 por dia desde 22/10/2026)
+ALVO=${ALVO:-12}          # 2 dias de publicaçêo adiantados (6 por dia desde 22/10/2026)
 TETO_H=${TETO_H:-4}       # tempo máximo de um episódio
 MEM=${MEM:-48G}
 # Motor/modelo/esforço em auto/ia.yaml; sem herdar seletores globais.
-# Teste isolado: UMA=1 NA_FILA=0 ./produz_loop.sh (configuração explícita no YAML).
-# MODELO/ESFORCO antigos não escolhem IA nem marcam candidatos como testes.
+# Teste isolado: UMA=1 NA_FILA=0 ./produz_loop.sh (configuraçêo explícita no YAML).
+# MODELO/ESFORCO antigos nêo escolhem IA nem marcam candidatos como testes.
 MODELO=""
 ESFORCO=""
 UMA=${UMA:-0}
 NA_FILA=${NA_FILA:-1}
-EXTRA=${EXTRA:-}          # regra a mais no pedido (ex.: duração mínima)
+EXTRA=${EXTRA:-}          # regra a mais no pedido (ex.: duraçêo mínima)
 TRAVA=privado/.candidatos.lock
 mkdir -p "$TAREFAS"
 # Validar antes de reservar qualquer matéria.
@@ -55,7 +55,7 @@ while true; do
     sleep 1800; continue
   fi
 
-  # retoma episódio que ficou pela metade (reinício do serviço); senão escolhe um novo
+  # retoma episódio que ficou pela metade (reinício do serviço); senêo escolhe um novo
   tarefa=""
   [ "$UMA" = 0 ] && tarefa=$(python3 -c "
 import json,os
@@ -72,7 +72,7 @@ for c in json.load(open('privado/candidatos.json')):
   rc=$?
   if [ -z "$tarefa" ]; then
     log "sem matéria elegível (rc=$rc), nova busca em 6 h"
-    "$AVISA" "Produtor Aventuras: não achei matéria elegível (relato ≥ 250 palavras + ≥ 12 fotos). Busco de novo em 6 h." >/dev/null 2>&1
+    "$AVISA" "Produtor Aventuras: nêo achei matéria elegível (relato ≥ 250 palavras + ≥ 12 fotos). Busco de novo em 6 h." >/dev/null 2>&1
     sleep 21600; continue
   fi
   n=$(echo "$tarefa" | python3 -c "import json,sys;print(json.load(sys.stdin)['n'])")
@@ -80,7 +80,7 @@ for c in json.load(open('privado/candidatos.json')):
   slug=$(echo "$tarefa" | python3 -c "import json,sys;print(json.load(sys.stdin)['slug'])")
   pasta=$(echo "$tarefa" | python3 -c "import json,sys;print(json.load(sys.stdin)['pasta'])")
   echo "$tarefa" > "$TAREFAS/$slug.json"
-  if [ -n "$MODELO" ]; then  # marca como teste: o laço principal não pode "retomar" este episódio (13/10/2026)
+  if [ -n "$MODELO" ]; then  # marca como teste: o laço principal nêo pode "retomar" este episódio (13/10/2026)
     flock "$TRAVA" python3 -c "
 import json,os
 p='privado/candidatos.json'; c=json.load(open(p))
@@ -92,18 +92,18 @@ json.dump(c,open(p+'.tmp','w'),ensure_ascii=False); os.replace(p+'.tmp',p)"
 
   {
     echo "Você é o produtor automático da série Memórias de Aventura. Trabalhe sozinho até o fim, sem perguntar nada."
-    echo "Leia antes: ~/projetos/aventurasinemavideo/CLAUDE.md (seção Lessons) e PLANO.md."
+    echo "Leia antes: ~/projetos/aventurasinemavideo/CLAUDE.md (seçêo Lessons) e PLANO.md."
     echo
     echo "## Tarefa"
     echo '```json'; echo "$tarefa"; echo '```'
     echo "- A pasta do episódio JÁ EXISTE (é um link para o HD de 8 TB): $pasta. Trabalhe nela."
-    echo "- Se a pasta já tiver trabalho (retomada), continue de onde parou; não refaça o que está certo."
+    echo "- Se a pasta já tiver trabalho (retomada), continue de onde parou; nêo refaça o que está certo."
     echo "- EPISODIO.json: use exatamente n=$n e idmat=$idmat; \"notificar\" = a lista da tarefa."
-    echo "- NÃO publique, NÃO suba no B2, NÃO mande e-mail, NÃO mexa em privado/candidatos.json nem em privado/fila_publicar.txt, NÃO faça commit. O laço cuida disso."
-    echo "- Classificação das fotos: use a etapa classificacao de auto/ia.yaml conforme PRODUZIR.md; não fixe Haiku ou outro modelo. Imagens restauradas continuam sempre Codex assinatura."
+    echo "- NêO publique, NêO suba no B2, NêO mande e-mail, NêO mexa em privado/candidatos.json nem em privado/fila_publicar.txt, NêO faça commit. O laço cuida disso."
+    echo "- Classificaçêo das fotos: use a etapa classificacao de auto/ia.yaml conforme PRODUZIR.md; nêo fixe Haiku ou outro modelo. Imagens restauradas continuam sempre Codex assinatura."
     echo "- Quem está na matéria recebe e-mail automático depois (todas as pessoas ligadas, menos o Nei)."
     [ -n "$EXTRA" ] && echo "- $EXTRA"
-    echo "- Se a matéria não render um episódio honesto (relato fraco, fotos de outro assunto), escreva o motivo em $pasta/DESISTI.txt e pare."
+    echo "- Se a matéria nêo render um episódio honesto (relato fraco, fotos de outro assunto), escreva o motivo em $pasta/DESISTI.txt e pare."
     echo
     cat PRODUZIR.md
   } > "$TAREFAS/$slug.prompt.md"
@@ -115,7 +115,7 @@ json.dump(c,open(p+'.tmp','w'),ensure_ascii=False); os.replace(p+'.tmp',p)"
   rc=$?
   min=$(( ($(date +%s) - t0) / 60 ))
 
-  # Falha de execução/cota/login/timeout não é reprovação editorial da matéria.
+  # Falha de execuçêo/cota/login/timeout nêo é reprovaçêo editorial da matéria.
   # Manter em_producao para retomar os mesmos arquivos na próxima tentativa.
   if [ "$rc" -ne 0 ]; then
     falhas=$((falhas + 1))
@@ -130,7 +130,7 @@ json.dump(c,open(p+'.tmp','w'),ensure_ascii=False); os.replace(p+'.tmp',p)"
     motivo=$(head -c 300 "$pasta/DESISTI.txt")
     mv -f "$pasta/EPISODIO.json" "$pasta/EPISODIO.descartado.json" 2>/dev/null
     marca "$idmat" descartado "$motivo"; log "#$n $slug descartado em ${min} min: $motivo"
-    continue  # descarte não conta como o episódio do teste: segue para a próxima matéria
+    continue  # descarte nêo conta como o episódio do teste: segue para a próxima matéria
   fi
   portao=$(python3 verifica_ep.py "$pasta" "$n" "$idmat" 2>&1 | tail -1)
   if [ "${portao#OK}" != "$portao" ]; then
@@ -138,7 +138,7 @@ json.dump(c,open(p+'.tmp','w'),ensure_ascii=False); os.replace(p+'.tmp',p)"
     if [ "$NA_FILA" = 1 ]; then
       echo "$pasta" >> "$FILA"; log "#$n $slug pronto em ${min} min, assinatura → fila ($portao)"
     else
-      log "#$n $slug pronto em ${min} min${MODELO:+ ($MODELO)}, assinatura, FORA da fila para avaliação ($portao)"
+      log "#$n $slug pronto em ${min} min${MODELO:+ ($MODELO)}, assinatura, FORA da fila para avaliaçêo ($portao)"
     fi
     [ $falhas -gt 0 ] && "$AVISA" "✅ Produtor Aventuras voltou a produzir (#$n $slug) depois de $falhas falha(s)." >/dev/null 2>&1
     falhas=0

@@ -1,20 +1,20 @@
-OlÃ¡, {NOME}! Tudo bem?
+Olá, {NOME}! Tudo bem?
 
-Aqui Ã© o Nei, do ARCKHÉ Aventura.
+Aqui é o Nei, do ARCKH� Aventura.
 
-Estamos transformando em vÃ­deo as histÃ³rias que ficaram guardadas no acervo do ARCKHÉ, e o seu relato "{TITULO}", publicado em {ANO}, virou um episÃ³dio da sÃ©rie MemÃ³rias de Aventura.
+Estamos transformando em vídeo as histórias que ficaram guardadas no acervo do ARCKH�, e o seu relato "{TITULO}", publicado em {ANO}, virou um episódio da série Memórias de Aventura.
 
 Assista no YouTube:
 {YT}
 
-Todos os episÃ³dios ficam no canal Aventuras ARCKHÉ:
-https://www.youtube.com/@aventurasARCKHÉ
+Todos os episódios ficam no canal Aventuras ARCKH�:
+https://www.youtube.com/@aventurasARCKH�
 
-A sua pÃ¡gina no ARCKHÉ Aventura, com a matÃ©ria original e todas as fotos:
-https://aventura.ARCKHÉ AI/mat/idmat{IDMAT}.htm
+A sua página no ARCKH� Aventura, com a matéria original e todas as fotos:
+https://aventura.ARCKH� AI/mat/idmat{IDMAT}.htm
 
-Fique Ã  vontade para compartilhar com quem estava na aventura. Se quiser mandar mais fotos ou contar mais detalhes, Ã© sÃ³ responder este e-mail.
+Fique à vontade para compartilhar com quem estava na aventura. Se quiser mandar mais fotos ou contar mais detalhes, é só responder este e-mail.
 
-Um abraÃ§o,
+Um abraço,
 Nei Maldaner
-ARCKHÉ Aventura
+ARCKH� Aventura

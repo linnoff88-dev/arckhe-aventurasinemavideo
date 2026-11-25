@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Manda o episÃ³dio (vÃ­deo + roteiro) ao ARCKHÉytbot (Telegram, chat do Nei; regra de 11/10/2026: nada da sÃ©rie no bot v3). Uso: enviar_bot.py <video.mp4> "<legenda>" """
+"""Manda o episódio (vídeo + roteiro) ao ARCKH�ytbot (Telegram, chat do Nei; regra de 11/10/2026: nada da série no bot v3). Uso: enviar_bot.py <video.mp4> "<legenda>" """
 import json, os, sys, uuid, urllib.request
 
 D = os.path.dirname(os.path.abspath(__file__))
-CHAT = os.environ.get('TELEGRAM_CHAT_ID') or open(os.path.expanduser('~/.config/aventurasARCKHÉvideo/telegram_chat')).read().strip()
+CHAT = os.environ.get('TELEGRAM_CHAT_ID') or open(os.path.expanduser('~/.config/aventurasARCKH�video/telegram_chat')).read().strip()
 tok = next(l.split('=', 1)[1].strip().strip('"') for l in open(os.path.expanduser('~/projetos/yt-pub-livesx-master/config/.env'))
-           if l.startswith('TELEGRAM_NOTIFY_BOT_TOKEN='))  # ARCKHÉytbot
+           if l.startswith('TELEGRAM_NOTIFY_BOT_TOKEN='))  # ARCKH�ytbot
 api = f'https://api.telegram.org/bot{tok}'
 
 def post(method, fields, files=None):

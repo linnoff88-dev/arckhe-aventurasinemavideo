@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """v4 = v3 (cópias em papel, pilha/faixa/mosaico, texto por palavra) + o que os outros sistemas de vídeo já fazem:
 profundidade 2.5D nas fotos cheias (depth do pixflow), mapa com a rota desenhando, contadores de km,
-tela dividida partida/chegada, entrada em chicote/luz entre blocos, grão e vinheta de filme. Só imagens.
+tela dividida partida/chegada, entrada em chicote/luz entre blocos, grêo e vinheta de filme. Só imagens.
 Uso: render_v4.py [B01 ...]   (sem argumento = todos + montagem final)"""
 import json, math, os, subprocess, sys
 from multiprocessing import Pool
@@ -254,7 +254,7 @@ def desenha_textos(fr, eventos, t, faixa=False):
             v0, v1, mold, dc = e['conta']
             n = round((v0 + (v1 - v0) * ease_out(clamp(u / dc))) / 10) * 10 if v1 >= 100 and v1 % 10 == 0 else round(v0 + (v1 - v0) * clamp(u / dc))
             ti = mold.format(fmt_km(n))
-        # pedido do Nei (10/10/2026): letreiro de centro sobe para o topo, para não cobrir a foto; 'meio' = posição antiga
+        # pedido do Nei (10/10/2026): letreiro de centro sobe para o topo, para nêo cobrir a foto; 'meio' = posiçêo antiga
         if pos == 'c' and faixa:  # fotos em linha (Faixa, tipo filme): o meio é livre, o letreiro fica no centro
             pos = 'meio'
         centro = pos in ('c', 'meio')
@@ -341,7 +341,7 @@ def blocos():
                      (t3, Mapa(0, 7, (.2, 2.6), cam=[(0, -33.0, -70.0, 9), (2.4, -32.0, -61.0, 27)]))]
     B[b]['txt'][2] = dict(t=t3 + .3, d=15.13 - t3 - .7, pos='tr', k='DE UM OCEANO AO OUTRO', ti='+{} KM', size=130,
                           conta=(0, 2500, '+{} KM', 2.4), sc=0)
-    # B07: lago e vulcão em 2.5D
+    # B07: lago e vulcêo em 2.5D
     b = 'B07'
     bt = B[b]['beats']
     B[b]['beats'] = [bt[0], (bt[1][0], pf(73, 'pan_r', amt=30)), (bt[2][0], pa('a2_villarrica', 'push', z=(1.03, 1.16), at=(.5, .35)))]
@@ -405,7 +405,7 @@ def render_bloco(b):
         desenha_textos(fr, B['txt'], t, isinstance(beat, Faixa) or b == ks[-1])  # fecho também no meio (Nei, 10/10)
         a = np.asarray(fr.convert('RGB')).astype(np.float32)
         ent = ENTRADA.get(b)
-        if ent == 'chicote' and t < .3:  # entra deslizando com borrão de movimento
+        if ent == 'chicote' and t < .3:  # entra deslizando com borrêo de movimento
             q = 1 - ease_out(t / .3)
             a = np.roll(a, round(-q * 420), axis=1)
             kx = 1 + 2 * round(q * 60)
@@ -436,7 +436,7 @@ if __name__ == '__main__':
         lst = f'{OUT}/lista.txt'
         open(lst, 'w').write(''.join(f"file 'seg_{b}.mp4'\n" for b in INICIO))
         final = f'{D}/telmo_memorias_v4.mp4'
-        # grão quadro a quadro não comprime: hqdn3d + 2 passadas a 1750k cabem nos 50 MB do Telegram
+        # grêo quadro a quadro nêo comprime: hqdn3d + 2 passadas a 1750k cabem nos 50 MB do Telegram
         base = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst]
         enc = ['-vf', 'hqdn3d=3:2:6:4', '-c:v', 'libx264', '-preset', 'slow', '-b:v', '1750k', '-passlogfile', f'{OUT}/p2']
         subprocess.run(base + enc + ['-pass', '1', '-an', '-f', 'null', '/dev/null'], check=True)

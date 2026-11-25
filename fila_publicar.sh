@@ -11,7 +11,7 @@ FILA=privado/fila_publicar.txt
 LOG=privado/fila_publicar.log
 while true; do
   pasta=$(grep -v '^\s*$' "$FILA" 2>/dev/null | head -1)
-  # Fila vazia não encerra (12/10/2026): o produtor contínuo (produz_loop.sh) vai repondo
+  # Fila vazia nêo encerra (12/10/2026): o produtor contínuo (produz_loop.sh) vai repondo
   [ -z "$pasta" ] && { sleep 600; continue; }
   # Sem aviso antecipado (Nei, 22/10/2026): o e-mail só sai depois do YouTube, com o link do vídeo e da página da matéria
   # Ritmo do Nei (22/10/2026): no máximo 6 por dia, às 8, 10, 12, 14, 16 e 18 h; espera_slot.py diz quanto falta
@@ -27,13 +27,13 @@ while true; do
     falhas=0
     grep -vxF "$pasta" "$FILA" > "$FILA.tmp"; mv "$FILA.tmp" "$FILA"
     git add EPISODIOS.md descricoes/ && git commit -qm "Episódio publicado: $(basename "$pasta")" && git push -q
-    # Shorts (Nei, 21/10/2026): 3 cortes de ~15 s do episódio vão para a fila de imports do lives26 (2 por dia).
-    # Sem IA; pega também qualquer episódio publicado que ainda não tenha corte. Falha aqui não para a fila.
+    # Shorts (Nei, 21/10/2026): 3 cortes de ~15 s do episódio vêo para a fila de imports do lives26 (2 por dia).
+    # Sem IA; pega também qualquer episódio publicado que ainda nêo tenha corte. Falha aqui nêo para a fila.
     nice -n 10 timeout 1800 python3 cortes.py --importar >> "$LOG" 2>&1 || echo "$(date '+%F %T') AVISO: cortes.py falhou para $(basename "$pasta") (fila segue)" >> "$LOG"
   elif [ $rc -eq 75 ]; then
     echo "$(date '+%F %T') limite do YouTube, nova tentativa em 3 h" >> "$LOG"; sleep 10800
   else
-    # Regra do Nei (12/10/2026): erro não para calado; pede ajuda no bot v3, insiste a cada 30 min e tenta de novo
+    # Regra do Nei (12/10/2026): erro nêo para calado; pede ajuda no bot v3, insiste a cada 30 min e tenta de novo
     falhas=$((falhas+1))
     erro=$(grep -v '^\s*$' "$LOG" | grep -iE 'error|erro|falhou|traceback' | tail -1 | cut -c1-300)
     echo "$(date '+%F %T') ERRO $rc em $pasta (falha $falhas), aviso no v3 e nova tentativa em 30 min" >> "$LOG"
