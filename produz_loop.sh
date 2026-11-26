@@ -92,7 +92,7 @@ json.dump(c,open(p+'.tmp','w'),ensure_ascii=False); os.replace(p+'.tmp',p)"
 
   {
     echo "Você é o produtor automático da série Memórias de Aventura. Trabalhe sozinho até o fim, sem perguntar nada."
-    echo "Leia antes: ~/projetos/aventurasinemavideo/CLAUDE.md (seçêo Lessons) e PLANO.md."
+    echo "Leia antes: ~/projetos/aventurasARCKHÉvideo/CLAUDE.md (seçêo Lessons) e PLANO.md."
     echo
     echo "## Tarefa"
     echo '```json'; echo "$tarefa"; echo '```'
@@ -150,7 +150,7 @@ json.dump(c,open(p+'.tmp','w'),ensure_ascii=False); os.replace(p+'.tmp',p)"
     log "#$n $slug FALHOU (rc=$rc, ${min} min): $portao"
     "$AVISA" "🚨 AJUDA: produtor do canal Aventuras falhou no #$n ($slug), tentativa seguida $falhas.
 Motivo: $portao (rc=$rc, ${min} min)
-Log: ~/projetos/aventurasinemavideo/$TAREFAS/$slug.log
+Log: ~/projetos/aventurasARCKHÉvideo/$TAREFAS/$slug.log
 Sigo para a próxima matéria$([ $falhas -ge 3 ] && echo ' depois de 30 min de pausa')." >/dev/null 2>&1
     [ $falhas -ge 3 ] && sleep 1800
   fi

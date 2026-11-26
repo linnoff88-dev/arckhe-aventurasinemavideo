@@ -40,7 +40,7 @@ while true; do
     "$AVISA" "🚨 AJUDA: fila do canal Aventuras PARADA (tentativa $falhas).
 Episódio: $(basename "$pasta")
 Erro: $erro
-Faltam $(grep -cv '^\s*$' "$FILA") vídeos na fila. Log: ~/projetos/aventurasinemavideo/privado/fila_publicar.log
+Faltam $(grep -cv '^\s*$' "$FILA") vídeos na fila. Log: ~/projetos/aventurasARCKHÉvideo/privado/fila_publicar.log
 Repito este aviso a cada 30 min até destravar." >> "$LOG" 2>&1
     sleep 1800
   fi

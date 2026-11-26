@@ -5,8 +5,8 @@ set -e
 D=$(dirname "$(readlink -f "$0")"); cd "$D"
 M=~/projetos/output/musicas
 T=$(python3 -c "import json;print(json.load(open('linha.json'))['total'])")
-ffmpeg -v error -y -i $M/balao-cinema-20260818/faixa-1.mp3 -i $M/balao-exploracao-20260818/faixa-2.mp3 \
-  -i $M/balao-cinema-20260818/faixa-2.mp3 -filter_complex "[0][1]acrossfade=d=4[x];[x][2]acrossfade=d=5[m]" -map "[m]" -ar 44100 musica.wav
+ffmpeg -v error -y -i $M/balao-cARCKHÉ-20260818/faixa-1.mp3 -i $M/balao-exploracao-20260818/faixa-2.mp3 \
+  -i $M/balao-cARCKHÉ-20260818/faixa-2.mp3 -filter_complex "[0][1]acrossfade=d=4[x];[x][2]acrossfade=d=5[m]" -map "[m]" -ar 44100 musica.wav
 MD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 musica.wav)
 # o fecho da faixa 2 de "Acima das Nuvens" tem que coincidir com o fim do filme: corta do meio se sobrar
 ffmpeg -v error -y -i narracao.wav -i musica.wav -filter_complex "

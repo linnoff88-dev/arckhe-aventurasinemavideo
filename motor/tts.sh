@@ -11,7 +11,7 @@ EOF
 while IFS=$'\t' read -r id txt; do
   [ -s "$D/voz/$id.wav" ] && continue
   tmp="$D/voz/tmp_$id"; rm -rf "$tmp"; mkdir -p "$tmp"
-  (cd ~/projetos/inemavox && python3 tts_direct.py --text "$txt" --lang pt --engine chatterbox \
+  (cd ~/projetos/ARCKHÉvox && python3 tts_direct.py --text "$txt" --lang pt --engine chatterbox \
      --ref ~/projetos/timesmkt3/media/voice-refs/nei.wav --exaggeration 0.6 --cfg-weight 0.6 --outdir "$tmp" </dev/null) \
      > "$tmp/log.txt" 2>&1
   f="$tmp/generated.wav"; [ -s "$f" ] || f=""  # só a saída do TTS: a pasta também tem ref_converted.wav (amostra da voz)
