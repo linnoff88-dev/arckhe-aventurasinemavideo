@@ -1,6 +1,6 @@
 # aventurasARCKH�video
 
-[![Memorias de Aventura](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/
+[![Memorias de Aventura](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-aventurasarckhevideo/
 
 **�Y?��Y?� [Português](README.md) · �Y?��Y?� [English](README.en.md) · �Y?��Y?� [Español](README.es.md)**
 
@@ -10,7 +10,7 @@
 
 ## �Y"- Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-aventurasarckhevideo/
 
 ## Cómo funciona
 
