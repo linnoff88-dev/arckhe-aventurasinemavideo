@@ -6,16 +6,16 @@ NêÂ£o publica no YouTube, nêÂ£o sobe no B2 e nêÂ£o manda e-mail. 
 
 ## Passos
 
-1. **Pasta**: `mkdir ~/projetos/output/memorias-aventura-<slug>` e copie o motor de `~/projetos/aventurasARCKHêvideo/motor/`
+1. **Pasta**: `mkdir ~/projetos/output/memorias-aventura-<slug>` e copie o motor de `~/projetos/aventurasARCKHÉvideo/motor/`
    (render_v3.py, render_v4.py, tts.sh, pos_voz.py, linha.py, mixar_trilha.sh, remaster_codex.py, preparar_rm.py,
    gerar_depth.mjs, enviar_bot.py). Use como referêÂªncia o episêÂ³dio pronto `~/projetos/output/memorias-aventura-guilherme/`
    (filme.py, roteiro.md, linha.json) e `~/projetos/output/memorias-aventura-ana/`. Leia o filme.py de um deles antes de escrever o seu.
-2. **Texto**: `~/projetos/aventurasARCKHêvideo/privado/textos/<idmat>.txt`. Se a matêÂ©ria tiver "Parte 2ê¢â¬Â¦", junte as partes.
-3. **Fotos**: `~/projetos/ARCKHêbk/rclone/rclone copy b2:ARCKHêaventura/albuns/<album>/al1/ fotos-all/` (apague `Album.txt`).
-   **Fotos principais = as que aparecem na prêÂ³pria matêÂ©ria** (`<img>` em https://f005.backblazeb2.com/file/ARCKHêaventura/mat/idmatXXXXXX.htm, versêÂ£o grande em `al1/`): use TODAS. Outras fotos do êÂ¡lbum ou de êÂ¡lbuns vizinhos do mesmo evento entram sêÂ³ como enfeite (fundo, mosaico, faixa). Regra do Nei, 10/10/2026.
+2. **Texto**: `~/projetos/aventurasARCKHÉvideo/privado/textos/<idmat>.txt`. Se a matêÂ©ria tiver "Parte 2ê¢â¬Â¦", junte as partes.
+3. **Fotos**: `~/projetos/ARCKHÉbk/rclone/rclone copy b2:ARCKHÉaventura/albuns/<album>/al1/ fotos-all/` (apague `Album.txt`).
+   **Fotos principais = as que aparecem na prêÂ³pria matêÂ©ria** (`<img>` em https://f005.backblazeb2.com/file/ARCKHÉaventura/mat/idmatXXXXXX.htm, versêÂ£o grande em `al1/`): use TODAS. Outras fotos do êÂ¡lbum ou de êÂ¡lbuns vizinhos do mesmo evento entram sêÂ³ como enfeite (fundo, mosaico, faixa). Regra do Nei, 10/10/2026.
    Classifique as fotos pela etapa `classificacao` de `auto/ia.yaml` (categorias da histêÂ³ria + nota 1ê¢â¬â3 + "ruim") ê¢â â `classificacao.json`.
-   Use o executor do projeto (caminho absoluto): `python3 ~/projetos/aventurasARCKHêvideo/auto/ia_motor.py executar classificacao --pasta "$PWD" --imagem /caminho/foto.jpg --saida classificacao.json`, recebendo o pedido pela entrada padrêÂ£o; repita `--imagem` para lotes pequenos e consolide o JSON. Informe os nomes dos arquivos no pedido. NêÂ£o fixe modelo nem use um subagente Haiku por fora da configuraêÂ§êÂ£o. A remasterizaêÂ§êÂ£o continua Codex assinatura.
-4. **roteiro.md**: de 9 a 15 blocos (B01 = gancho com o ganho/emoêÂ§êÂ£o da histêÂ³ria; êÂºltimo bloco = "ê¢â¬Â¦continua guardada no acervo do ARCKHê Aventura").
+   Use o executor do projeto (caminho absoluto): `python3 ~/projetos/aventurasARCKHÉvideo/auto/ia_motor.py executar classificacao --pasta "$PWD" --imagem /caminho/foto.jpg --saida classificacao.json`, recebendo o pedido pela entrada padrêÂ£o; repita `--imagem` para lotes pequenos e consolide o JSON. Informe os nomes dos arquivos no pedido. NêÂ£o fixe modelo nem use um subagente Haiku por fora da configuraêÂ§êÂ£o. A remasterizaêÂ§êÂ£o continua Codex assinatura.
+4. **roteiro.md**: de 9 a 15 blocos (B01 = gancho com o ganho/emoêÂ§êÂ£o da histêÂ³ria; êÂºltimo bloco = "ê¢â¬Â¦continua guardada no acervo do ARCKHÉ Aventura").
    Use sêÂ³ fatos do relato e o que as fotos mostram. NêÂ£o invente nome de lugar nem de pessoa.
    Na fala, anos e nêÂºmeros vêÂ£o por extenso ("dois mil e oito", "dez mil quilêÂ´metros"). Frases curtas.
 5. **Voz**: `tts.sh` (chatterbox, voz `nei`, 0.6/0.6), depois `pos_voz.py`. Confira a transcriêÂ§êÂ£o do Whisper bloco a bloco.
@@ -28,7 +28,7 @@ NêÂ£o publica no YouTube, nêÂ£o sobe no B2 e nêÂ£o manda e-mail. 
    `{"n": N, "slug", "idmat", "album", "titulo_curto": "<Nome ê¢â¬â assunto (ano)>", "assunto": "<têÂ­tulo da matêÂ©ria>", "ano": "<ano da publicaêÂ§êÂ£o>",
    "video": "<caminho absoluto do mp4>", "duracao_s", "registro": ["<linha: datas e roteiro da viagem>", "<linha: quem escreveu, quando foi publicado>", "<linha: fotos de quem>"],
    "notificar": [<idf das pessoas a avisar, recebido na tarefa>]}`.
-9. Mande ao **ARCKHêytbot** (nunca ao bot v3; regra do Nei, 11/10/2026): `python3 enviar_bot.py <mp4> "MemêÂ³rias de Aventura #N ê¢â¬â <têÂ­tulo>"`.
+9. Mande ao **ARCKHÉytbot** (nunca ao bot v3; regra do Nei, 11/10/2026): `python3 enviar_bot.py <mp4> "MemêÂ³rias de Aventura #N ê¢â¬â <têÂ­tulo>"`.
 
 ## Regras
 

@@ -1,6 +1,6 @@
 # Opus êâ Sonnet êâ Haiku produzindo episêÂ³dios ê¢â¬â 13/10/2026
 
-SêÂ©rie **MemêÂ³rias de Aventura** (canal Aventuras ARCKHê): relato de um leitor + fotos do acervo ARCKHê viram um documentêÂ¡rio curto de 2 a 3,5 min, sem ninguêÂ©m no meio. Um laêÂ§o (`produz_loop.sh`) escolhe a matêÂ©ria, chama `claude -p` (assinatura) com o `PRODUZIR.md` e sêÂ³ pêÂµe na fila o que passa no portêÂ£o (`verifica_ep.py`: duraêÂ§êÂ£o, êÂ¡udio, 1920êâ1080, roteiro).
+SêÂ©rie **MemêÂ³rias de Aventura** (canal Aventuras ARCKHÉ): relato de um leitor + fotos do acervo ARCKHÉ viram um documentêÂ¡rio curto de 2 a 3,5 min, sem ninguêÂ©m no meio. Um laêÂ§o (`produz_loop.sh`) escolhe a matêÂ©ria, chama `claude -p` (assinatura) com o `PRODUZIR.md` e sêÂ³ pêÂµe na fila o que passa no portêÂ£o (`verifica_ep.py`: duraêÂ§êÂ£o, êÂ¡udio, 1920êâ1080, roteiro).
 
 O agente faz tudo sozinho: lêÂª o relato, separa e classifica as fotos, remasteriza (Codex), escreve o roteiro, narra (voz `nei`, local), monta o filme (motor Python) e confere quadros.
 

@@ -23,4 +23,4 @@ B08 ê¢â¬â E a neve, cobrindo o deque, as êÂ¡rvores e os casacos 
 
 B09 ê¢â¬â Fotos assim lembram que, êÂ s vezes, a melhor aventura êÂ© a que se faz com a famêÂ­lia e os amigos.
 
-B10 (fecho) ê¢â¬â Mais de vinte anos depois, essa viagem continua guardada no acervo do ARCKHê Aventura.
+B10 (fecho) ê¢â¬â Mais de vinte anos depois, essa viagem continua guardada no acervo do ARCKHÉ Aventura.

@@ -1,10 +1,10 @@
 # Motor de cortes (shorts) ê¢â¬â `cortes.py`
 
-Faz 3 shorts verticais (9:16) de ~15 s de cada episêÂ³dio publicado no canal Aventuras e pêÂµe na fila de imports do **yt-pub-lives26** (canal Aventuras ARCKHê), que publica **2 por dia, êÂ s 11:30 e êÂ s 17:30**. Pedido do Nei, 21/10/2026.
+Faz 3 shorts verticais (9:16) de ~15 s de cada episêÂ³dio publicado no canal Aventuras e pêÂµe na fila de imports do **yt-pub-lives26** (canal Aventuras ARCKHÉ), que publica **2 por dia, êÂ s 11:30 e êÂ s 17:30**. Pedido do Nei, 21/10/2026.
 
 **NêÂ£o usa IA nem gasta token.** SêÂ³ ffmpeg + Python:
 - **Trechos:** um em cada terêÂ§o do vêÂ­deo (pula os primeiros 8% e os êÂºltimos 12%), comeêÂ§ando e terminando numa pausa da narraêÂ§êÂ£o (`silencedetect` no `narracao.wav`). DuraêÂ§êÂ£o entre 12 e 18 s. O sorteio usa o slug como semente, entêÂ£o refazer dêÂ¡ os mesmos trechos.
-- **Visual:** vêÂ­deo 16:9 no meio, fundo desfocado, "MEMêâRIAS DE AVENTURA #N" + têÂ­tulo em cima, "ê¢âÂ¶ VêÂDEO COMPLETO NO CANAL" e @aventurasARCKHê embaixo. Os textos sêÂ£o um PNG feito no PIL (o `drawtext` do ffmpeg 6.1.1 corta o fim de linhas com acento).
+- **Visual:** vêÂ­deo 16:9 no meio, fundo desfocado, "MEMêâRIAS DE AVENTURA #N" + têÂ­tulo em cima, "ê¢âÂ¶ VêÂDEO COMPLETO NO CANAL" e @aventurasARCKHÉ embaixo. Os textos sêÂ£o um PNG feito no PIL (o `drawtext` do ffmpeg 6.1.1 corta o fim de linhas com acento).
 - **Texto do YouTube:** têÂ­tulo `<têÂ­tulo do episêÂ³dio> (N/3) #shorts`; descriêÂ§êÂ£o com o link do vêÂ­deo completo (youtu.be), o registro da aventura, o link da matêÂ©ria e o acervo. Sem capa (short nêÂ£o leva thumb).
 
 ## Onde entra no fluxo

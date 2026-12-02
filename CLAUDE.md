@@ -1,7 +1,7 @@
-# CLAUDE.md ê¢â¬â aventurasARCKHêvideo
+# CLAUDE.md ê¢â¬â aventurasARCKHÉvideo
 
-Projeto que produz e publica a sêÂ©rie **MemêÂ³rias de Aventura** (acervo ARCKHê Aventura ê¢â â vêÂ­deo narrado ê¢â â canal
-Aventuras ARCKHê). Antes de qualquer episêÂ³dio, ler `PLANO.md` (regras do Nei, pipeline, limites) e `EPISODIOS.md`.
+Projeto que produz e publica a sêÂ©rie **MemêÂ³rias de Aventura** (acervo ARCKHÉ Aventura ê¢â â vêÂ­deo narrado ê¢â â canal
+Aventuras ARCKHÉ). Antes de qualquer episêÂ³dio, ler `PLANO.md` (regras do Nei, pipeline, limites) e `EPISODIOS.md`.
 
 - Conta GitHub: **linnoff88-dev** (autor `linnoff88-dev <linnoff88-dev@gmail.com>`).
 - EpisêÂ³dios (fotos, voz, render) ficam em `~/projetos/output/memorias-aventura-<slug>/`; aqui sêÂ³ a gestêÂ£o e o motor.
@@ -21,8 +21,8 @@ Aventuras ARCKHê). Antes de qualquer episêÂ³dio, ler `PLANO.md` (regras 
 When I correct you, or you catch yourself making a mistake: before continuing, add the lesson as a one-line rule under ## Lessons, so it never happens again.
 
 ## Lessons
-- Erro em qualquer etapa automêÂ¡tica (fila, render, publicaêÂ§êÂ£o) NUNCA para calado: pede ajuda no **bot v3** (`~/projetos/wifi/scripts/avisa-v3.sh`) de forma clara (episêÂ³dio, erro, o que falta) e insiste atêÂ© destravar; conteêÂºdo da sêÂ©rie continua no ARCKHêytbot. Em 11/10 a fila ficou 18 h parada sêÂ³ com uma linha no log. (12/10/2026)
-- Mensagens da sêÂ©rie (vêÂ­deo pronto, aviso de publicaêÂ§êÂ£o) vêÂ£o para o **ARCKHêytbot** (`motor/enviar_bot.py`, token TELEGRAM_NOTIFY_BOT_TOKEN em yt-pub-livesx-master/config/.env), NUNCA para o bot v3. Regra do Nei em 11/10/2026: os episêÂ³dios 15 a 20 tinham ido ao v3. (11/10/2026)
+- Erro em qualquer etapa automêÂ¡tica (fila, render, publicaêÂ§êÂ£o) NUNCA para calado: pede ajuda no **bot v3** (`~/projetos/wifi/scripts/avisa-v3.sh`) de forma clara (episêÂ³dio, erro, o que falta) e insiste atêÂ© destravar; conteêÂºdo da sêÂ©rie continua no ARCKHÉytbot. Em 11/10 a fila ficou 18 h parada sêÂ³ com uma linha no log. (12/10/2026)
+- Mensagens da sêÂ©rie (vêÂ­deo pronto, aviso de publicaêÂ§êÂ£o) vêÂ£o para o **ARCKHÉytbot** (`motor/enviar_bot.py`, token TELEGRAM_NOTIFY_BOT_TOKEN em yt-pub-livesx-master/config/.env), NUNCA para o bot v3. Regra do Nei em 11/10/2026: os episêÂ³dios 15 a 20 tinham ido ao v3. (11/10/2026)
 
 - Voz `nei` lêÂª ano em algarismo errado: na fala, ano e nêÂºmero sempre por extenso; conferir pelo Whisper (que devolve dêÂ­gitos: `Wd(b,'12')`, nêÂ£o 'doze'). (10/10/2026)
 - Fotos do acervo: as grandes (533x400) estêÂ£o em `albuns/<id>/al1/`; a raiz do êÂ¡lbum sêÂ³ tem miniaturas de 150 px; apagar o `Album.txt` de `al1/`. (10/10/2026)

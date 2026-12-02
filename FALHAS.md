@@ -1,4 +1,4 @@
-# FALHAS ê¢â¬â aventurasARCKHêvideo
+# FALHAS ê¢â¬â aventurasARCKHÉvideo
 
 | data | o que quebrou | menor correêÂ§êÂ£o | prompt \| infra |
 |---|---|---|---|
