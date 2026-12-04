@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Converte os planos yt-pubx do lives10 em planos do canal aventuras (ARCKH� Aventura, 10/10/2026).
-Mesmo título, descriçêo, tags e arte da thumb; troca a assinatura ARCKH� AI pela do acervo e a categoria (19, viagens)."""
+Mesmo título, descrição, tags e arte da thumb; troca a assinatura ARCKH� AI pela do acervo e a categoria (19, viagens)."""
 import json, os, shutil
 
 D = os.path.dirname(os.path.abspath(__file__))

@@ -2,13 +2,13 @@
 
 [![Adventure Memories](https://linnoff88-dev.github.io/arckhe-aventurasvideo/guia/)](https://linnoff88-dev.github.io/arckhe-aventurasarckhevideo/
 
-**ðŸ‡§ðŸ‡· [Português](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [Espaê±ol](README.es.md)**
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Espaê±ol](README.es.md)**
 
 ## What it is
 
 **aventurasARCKHÉvideo** is the project behind the **Adventure Memories** series ("Memê³rias de Aventura"). It takes real articles from the ARCKHÉ Aventura archive (aventura.ARCKHÉ AI, 2001 to 2012), with the stories and photos the adventurers themselves sent in, and turns each one into a narrated film of one to three minutes. It is for the people who lived those stories and for anyone who loves adventure: the films are free on the [Aventuras ARCKHÉ](https://www.youtube.com/@aventurasARCKHÉ) YouTube channel. To watch, just open the channel; this repository holds the rules and the engine that builds the films.
 
-## ðŸ“– User guide
+## 📖 User guide
 
 Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-aventurasarckhevideo/
 

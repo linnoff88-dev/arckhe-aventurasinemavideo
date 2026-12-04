@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portêo de um episódio feito pelo produtor automático. Sai 0 só se tudo passar; imprime o motivo da reprovaçêo.
+"""Portão de um episódio feito pelo produtor automático. Sai 0 só se tudo passar; imprime o motivo da reprovação.
 Uso: verifica_ep.py <pasta> <n> <idmat>"""
 import json
 import os
@@ -33,14 +33,14 @@ dur = float(info.get("format", {}).get("duration", 0))
 tipos = {s.get("codec_type") for s in info.get("streams", [])}
 vid = next((s for s in info.get("streams", []) if s.get("codec_type") == "video"), {})
 if not 60 <= dur <= 240:
-    falha(f"duraçêo {dur:.0f} s fora de 60–240 s")
+    falha(f"duração {dur:.0f} s fora de 60–240 s")
 if "audio" not in tipos:
     falha("sem faixa de áudio")
 if (vid.get("width"), vid.get("height")) != (1920, 1080):
-    falha(f"resoluçêo {vid.get('width')}x{vid.get('height')}, esperado 1920x1080")
+    falha(f"resolução {vid.get('width')}x{vid.get('height')}, esperado 1920x1080")
 if not os.path.isfile(f"{pasta}/roteiro.md"):
     falha("sem roteiro.md")
-# áudio nêo pode ser silêncio
+# áudio não pode ser silêncio
 r = subprocess.run(["ffmpeg", "-v", "info", "-i", v, "-af", "volumedetect", "-vn", "-f", "null", "-"],
                    capture_output=True, text=True)
 media = next((float(l.split(":")[1].split()[0]) for l in r.stderr.splitlines() if "mean_volume" in l), -99)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pós da narraçêo: corta cada WAV na última palavra transcrita (o chatterbox às vezes balbucia no fim),
+"""Pós da narração: corta cada WAV na última palavra transcrita (o chatterbox às vezes balbucia no fim),
 atempo 1.06 + loudnorm; depois transcreve o resultado com tempos por palavra (palavras.json) e imprime o texto
 para conferir contra o roteiro. Originais ficam em voz/bruto/."""
 import glob, json, os, shutil, subprocess, sys
