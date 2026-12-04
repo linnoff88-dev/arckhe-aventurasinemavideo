@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""cortes.py ê¢â¬â 3 cortes verticais de ~15 s de cada episêÂ³dio publicado no Aventuras.
+"""cortes.py — 3 cortes verticais de ~15 s de cada episódio publicado no Aventuras.
 
 Sem IA: ffmpeg + regras fixas.
-- Trechos: um em cada terêÂ§o do vêÂ­deo (pula o comeêÂ§o e o fim), comeêÂ§ando e
-  terminando numa pausa da narraêÂ§êÂ£o (silencedetect no narracao.wav).
-- Visual 9:16: vêÂ­deo 16:9 no meio, fundo desfocado, nêÂºmero do episêÂ³dio e
-  têÂ­tulo em cima, "vêÂ­deo completo no canal" embaixo.
-- Texto do YouTube: modelo fixo com o link do vêÂ­deo completo.
-- SaêÂ­da: /mnt/hd8t/memorias-aventura-cortes/<slug>/ e, com --importar,
-  uma pasta por episêÂ³dio em ~/projetos/yt-pub-lives26/imports/.
+- Trechos: um em cada terço do vídeo (pula o começo e o fim), começando e
+  terminando numa pausa da narração (silencedetect no narracao.wav).
+- Visual 9:16: vídeo 16:9 no meio, fundo desfocado, número do episódio e
+  título em cima, "vídeo completo no canal" embaixo.
+- Texto do YouTube: modelo fixo com o link do vídeo completo.
+- Saída: /mnt/hd8t/memorias-aventura-cortes/<slug>/ e, com --importar,
+  uma pasta por episódio em ~/projetos/yt-pub-lives26/imports/.
 
 Uso:
-  python3 cortes.py --so <slug>          # sêÂ³ um episêÂ³dio (teste)
+  python3 cortes.py --so <slug>          # só um episódio (teste)
   python3 cortes.py                      # todos os publicados ainda sem corte
   python3 cortes.py --importar           # gera e coloca na pasta de imports
 """
@@ -23,7 +23,7 @@ IMPORTS = os.path.expanduser('~/projetos/yt-pub-lives26/imports')
 FONTE = os.path.expanduser('~/.local/share/fonts/Montserrat-ExtraBold.ttf')
 AMARELO = '#FACC15'
 ALVO, MIN_S, MAX_S = 15.0, 12.0, 18.0
-INICIO_PULA, FIM_PULA = 0.08, 0.12   # fraêÂ§êÂ£o do vêÂ­deo ignorada no comeêÂ§o e no fim
+INICIO_PULA, FIM_PULA = 0.08, 0.12   # fração do vídeo ignorada no começo e no fim
 
 
 def episodios_publicados():
@@ -49,7 +49,7 @@ def duracao(arq):
 
 
 def pausas(wav):
-    """Lista de (inicio, fim) dos silêÂªncios da narraêÂ§êÂ£o."""
+    """Lista de (inicio, fim) dos silêncios da narração."""
     err = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', wav, '-af',
                           'silencedetect=noise=-35dB:d=0.35', '-f', 'null', '-'],
                          capture_output=True, text=True).stderr
@@ -65,10 +65,10 @@ def escolhe_trechos(dur, silencios, semente):
     trechos = []
     for i in range(3):
         lo, hi = a + i * terco, a + (i + 1) * terco - MIN_S
-        # comeêÂ§a logo depois de uma pausa (inêÂ­cio de frase)
+        # começa logo depois de uma pausa (início de frase)
         cands = [f for (s, f) in silencios if lo <= f <= hi]
         ini = rnd.choice(cands) - 0.15 if cands else rnd.uniform(lo, max(lo, hi))
-        # termina no comeêÂ§o de uma pausa (fim de frase), o mais perto de 15 s
+        # termina no começo de uma pausa (fim de frase), o mais perto de 15 s
         fins = [s for (s, f) in silencios if ini + MIN_S <= s <= ini + MAX_S]
         fim = min(fins, key=lambda s: abs(s - ini - ALVO)) + 0.25 if fins else ini + ALVO
         trechos.append((round(max(0, ini), 2), round(min(fim, dur), 2)))
@@ -102,14 +102,14 @@ def camada_texto(ep, caminho):
         return y1 - y0
 
     n = numero_ep(ep)
-    centro(f'MEMêâRIAS DE AVENTURA #{n}' if n else 'MEMêâRIAS DE AVENTURA', 170, 44, AMARELO, 4)
+    centro(f'MEMÓRIAS DE AVENTURA #{n}' if n else 'MEMÓRIAS DE AVENTURA', 170, 44, AMARELO, 4)
     linhas = textwrap.wrap(titulo_base(ep).upper(), 20)[:4]
     tam = 66 if len(linhas) <= 3 else 58
     y = 250
     for l in linhas:
         centro(l, y, tam, 'white', 6)
         y += int(tam * 1.25)
-    centro('ê¢âÂ¶ VêÂDEO COMPLETO NO CANAL', 1420, 50, 'black', 0, fundo=AMARELO)
+    centro('▶ VÍDEO COMPLETO NO CANAL', 1420, 50, 'black', 0, fundo=AMARELO)
     centro('@aventurasARCKHê', 1550, 40, 'white', 3)
     img.save(caminho)
     return caminho
@@ -137,13 +137,13 @@ def render(ep, ini, fim, saida, tmp):
 def descricao(ep, parte, epj):
     link = f"https://youtu.be/{ep['yt']}"
     linhas = [f"Trecho {parte}/3 de \"{titulo_base(ep)}\".",
-              f"ê¢âÂ¶ VêÂ­deo completo: {link}", ""]
+              f"▶ Vídeo completo: {link}", ""]
     reg = (epj.get('registro') or [''])[0] if epj else ''
     if reg:
         linhas += [reg, ""]
     if epj and epj.get('idmat'):
         u = f"aventura.ARCKHê AI/mat/idmat{int(epj['idmat']):06d}.htm"
-        linhas += [f"MatêÂ©ria original com as fotos (para assinantes): {u}", f"https://{u}", ""]
+        linhas += [f"Matéria original com as fotos (para assinantes): {u}", f"https://{u}", ""]
     linhas += ["Acervo ARCKHê Aventura: https://aventura.ARCKHê AI", "#shorts #aventura #viagem"]
     return '\n'.join(linhas)
 
@@ -172,7 +172,7 @@ def processa(ep, importar):
             render(ep, ini, fim, os.path.join(destino, nome), destino)
             clips.append({'file': nome, 'inicio': ini, 'fim': fim,
                           'title': titulo_short(ep, i), 'description': descricao(ep, i, epj),
-                          'tags': ['aventura', 'viagem', 'memêÂ³rias de aventura', 'ARCKHê aventura']})
+                          'tags': ['aventura', 'viagem', 'memórias de aventura', 'ARCKHê aventura']})
         p = os.path.join(destino, 'textos.png')
         if os.path.exists(p):
             os.remove(p)
@@ -180,14 +180,14 @@ def processa(ep, importar):
         json.dump(info, open(pronto, 'w'), ensure_ascii=False, indent=1)
         print(f"  {ep['slug']}: " + ', '.join(f"{c['inicio']}-{c['fim']}" for c in clips))
     if importar and not info.get('importado'):
-        # monta fora de imports/ e move inteira no fim: o import_worker nunca vêÂª pasta pela metade
+        # monta fora de imports/ e move inteira no fim: o import_worker nunca vê pasta pela metade
         final = os.path.join(IMPORTS, f"aventuras-cortes-{ep['slug']}")
         pasta = os.path.join(os.path.dirname(IMPORTS), '.imports-montando', os.path.basename(final))
         shutil.rmtree(pasta, ignore_errors=True)
         os.makedirs(pasta)
         for c in info['clips']:
             shutil.copy2(os.path.join(destino, c['file']), os.path.join(pasta, c['file']))
-        man = {'titulo': f"Cortes ê¢â¬â {ep['slug']}", 'privacy': 'public',
+        man = {'titulo': f"Cortes — {ep['slug']}", 'privacy': 'public',
                'clips': [{k: c[k] for k in ('file', 'title', 'description', 'tags')} for c in info['clips']]}
         json.dump(man, open(os.path.join(pasta, 'manifest.json'), 'w'), ensure_ascii=False, indent=1)
         os.makedirs(IMPORTS, exist_ok=True)
@@ -199,13 +199,13 @@ def processa(ep, importar):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--so', help='slug de um episêÂ³dio')
+    ap.add_argument('--so', help='slug de um episódio')
     ap.add_argument('--importar', action='store_true')
     a = ap.parse_args()
     eps = episodios_publicados()
     if a.so:
         eps = [e for e in eps if e['slug'] == a.so]
-    print(f'{len(eps)} episêÂ³dio(s)')
+    print(f'{len(eps)} episódio(s)')
     falhas = []
     for ep in eps:
         try:

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Executor independente de IA por etapa: configuraêÂ§êÂ£o por etapa, sem herdar modelo/esforêÂ§o.
+"""Executor independente de IA por etapa: configuração por etapa, sem herdar modelo/esforço.
 
-APIs Anthropic/OpenAI/OpenRouter para texto/visêÂ£o; nunca converte os CLIs em API.
-Sem fallback pago, sem retry de publicaêÂ§êÂ£o, sem segredo em argumentos ou logs.
+APIs Anthropic/OpenAI/OpenRouter para texto/visão; nunca converte os CLIs em API.
+Sem fallback pago, sem retry de publicação, sem segredo em argumentos ou logs.
 """
 import argparse
 import base64
@@ -35,19 +35,19 @@ ESFORCOS = {'claude': {'low', 'medium', 'high', 'xhigh', 'max'},
             'openrouter': {'none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'}}
 
 # Trava de cota compartilhada (17/11/2026): mesma tabela `pools` do EngineBridge (~/.local/state/enginebridge).
-# SêÂ³ usa `blocked` e `until`; nunca a concessêÂ£o exclusiva (lease), para nêÂ£o serializar os crons.
+# Só usa `blocked` e `until`; nunca a concessão exclusiva (lease), para não serializar os crons.
 COTA_DB_ENV = 'ARCKHê_COTA_DB'
-COTA_PADRAO_S = 3600          # recusa de cota sem horêÂ¡rio legêÂ­vel
-LIMITE_CURTO_S = 300          # rate limit momentêÂ¢neo (429 sem usage_limit_reached)
+COTA_PADRAO_S = 3600          # recusa de cota sem horário legível
+LIMITE_CURTO_S = 300          # rate limit momentâneo (429 sem usage_limit_reached)
 MESES = {m: i for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}
 
 
 class CotaEsgotada(RuntimeError):
-    """Conta sem cota: o chamador deve ESPERAR (ou usar a reserva declarada), nunca contar como erro do conteêÂºdo."""
+    """Conta sem cota: o chamador deve ESPERAR (ou usar a reserva declarada), nunca contar como erro do conteúdo."""
     def __init__(self, motor, ate=None, manual=False):
         self.motor, self.ate, self.manual = motor, ate, manual
         quando = 'bloqueio manual' if manual else (
-            'atêÂ© ' + dt.datetime.fromtimestamp(ate).strftime('%d/%m %H:%M') if ate else 'sem horêÂ¡rio de volta')
+            'até ' + dt.datetime.fromtimestamp(ate).strftime('%d/%m %H:%M') if ate else 'sem horário de volta')
         super().__init__(f'{motor} sem cota ({quando})')
 
 
@@ -65,7 +65,7 @@ def _db():
 
 
 def pool(c):
-    """Identidade da cota: motor + perfil de login (perfis Codex diferentes podem ser usuêÂ¡rios diferentes)."""
+    """Identidade da cota: motor + perfil de login (perfis Codex diferentes podem ser usuários diferentes)."""
     if c['motor'] == 'claude':
         return 'claude:' + str(Path(os.environ.get('CLAUDE_CONFIG_DIR', Path.home()/'.claude')).expanduser())
     home = c.get('codex_home') or os.environ.get('CODEX_HOME', Path.home()/'.codex')
@@ -73,7 +73,7 @@ def pool(c):
 
 
 def cota_conferir(c):
-    """Antes de abrir o programa: conta bloqueada levanta CotaEsgotada na hora. Falha do banco nêÂ£o impede a chamada."""
+    """Antes de abrir o programa: conta bloqueada levanta CotaEsgotada na hora. Falha do banco não impede a chamada."""
     try:
         with _db() as db:
             linha = db.execute('SELECT blocked, until FROM pools WHERE pool=?', (pool(c),)).fetchone()
@@ -95,7 +95,7 @@ def cota_registrar(c, ate):
 
 
 def horario_volta(texto, agora=None):
-    """'resets 9pm (America/Sao_Paulo)' ou 'resets Nov 16, 9pm (ê¢â¬Â¦)' ê¢â â epoch; None se ilegêÂ­vel ou absurdo."""
+    """'resets 9pm (America/Sao_Paulo)' ou 'resets Nov 16, 9pm (…)' → epoch; None se ilegível ou absurdo."""
     from zoneinfo import ZoneInfo
     m = re.search(r'resets\s+(?:([A-Z][a-z]{2})\s+(\d{1,2}),\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*\(([A-Za-z_]+/[A-Za-z_/]+)\)', texto or '')
     if not m:
@@ -118,8 +118,8 @@ def horario_volta(texto, agora=None):
 
 
 def recusa_cota_claude(stdout, agora=None):
-    """SêÂ³ a recusa ESTRUTURADA do Claude Code (JSON is_error + campos de API) conta; texto de resposta normal nunca.
-    Devolve o epoch de volta, ou None se nêÂ£o for recusa de cota. Exemplo real em teste_ia.py (16/11/2026)."""
+    """Só a recusa ESTRUTURADA do Claude Code (JSON is_error + campos de API) conta; texto de resposta normal nunca.
+    Devolve o epoch de volta, ou None se não for recusa de cota. Exemplo real em teste_ia.py (16/11/2026)."""
     try:
         j = json.loads(stdout)
     except (TypeError, ValueError):
@@ -143,7 +143,7 @@ def carregar(arquivo=None):
 
 def validar(d):
     if not isinstance(d, dict) or d.get('versao') != 1:
-        raise ValueError('ConfiguraêÂ§êÂ£o de IA invêÂ¡lida: esperado versao: 1')
+        raise ValueError('Configuração de IA inválida: esperado versao: 1')
     if set(d.get('etapas', {})) != set(ETAPAS):
         raise ValueError('As etapas devem ser: ' + ', '.join(ETAPAS))
     api = d.get('api', {})
@@ -154,11 +154,11 @@ def validar(d):
         if (tipo, motor) not in {('assinatura', 'claude'), ('assinatura', 'codex'), ('api', 'anthropic'), ('api', 'openai'), ('api', 'openrouter')}:
             raise ValueError(f'{nome}: use assinatura/claude, assinatura/codex, api/anthropic, api/openai ou api/openrouter')
         if not isinstance(c.get('modelo'), str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._:/-]*', c['modelo']):
-            raise ValueError(f'{nome}: informe um ID de modelo, sem espaêÂ§os')
+            raise ValueError(f'{nome}: informe um ID de modelo, sem espaços')
         if motor == 'claude' and not c['modelo'].startswith('claude-'):
             raise ValueError(f'{nome}: use ID completo claude-..., sem alias global')
         if c.get('esforco') not in ESFORCOS[motor]:
-            raise ValueError(f'{nome}: esforêÂ§o invêÂ¡lido para {motor}')
+            raise ValueError(f'{nome}: esforço inválido para {motor}')
         if type(c.get('timeout')) is not int or not 1 <= c['timeout'] <= 14400:
             raise ValueError(f'{nome}: timeout deve estar entre 1 e 14400 segundos')
         if c.get('capacidade') == 'imagem' and (tipo, motor) != ('assinatura', 'codex'):
@@ -170,24 +170,24 @@ def validar(d):
                 raise ValueError(f'{nome}: API exige max_tokens entre 1 e 64000')
             cred = configuracao_api(d, c)
             if not cred.get('chave_nome') or not cred.get('arquivo_chaves'):
-                raise ValueError('API exige chave_nome e arquivo_chaves (nêÂ£o o valor da chave)')
+                raise ValueError('API exige chave_nome e arquivo_chaves (não o valor da chave)')
             if not isinstance(cred.get('autorizada'), bool) or not isinstance(cred.get('autorizacao'), str):
                 raise ValueError(f'{motor}: autorizada deve ser booleano e autorizacao deve ser texto')
         alt = c.get('alternativa')
         if alt is not None:
-            # Reserva sêÂ³ entre assinaturas, sêÂ³ texto/visêÂ£o, sêÂ³ quando a cota do principal estêÂ¡ confirmada como esgotada.
+            # Reserva só entre assinaturas, só texto/visão, só quando a cota do principal está confirmada como esgotada.
             if tipo != 'assinatura' or c.get('capacidade') not in {'texto', 'visao'}:
-                raise ValueError(f'{nome}: alternativa sêÂ³ para assinatura com capacidade texto ou visao')
+                raise ValueError(f'{nome}: alternativa só para assinatura com capacidade texto ou visao')
             if not isinstance(alt, dict) or set(alt) - {'motor', 'modelo', 'esforco'} or alt.get('motor') not in {'claude', 'codex'}:
                 raise ValueError(f'{nome}: alternativa = {{motor: claude|codex, modelo, esforco}} (assinatura)')
             if alt['motor'] == motor:
                 raise ValueError(f'{nome}: alternativa deve usar o outro motor')
             if not isinstance(alt.get('modelo'), str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._:/-]*', alt['modelo']):
-                raise ValueError(f'{nome}: alternativa sem ID de modelo vêÂ¡lido')
+                raise ValueError(f'{nome}: alternativa sem ID de modelo válido')
             if alt['motor'] == 'claude' and not alt['modelo'].startswith('claude-'):
                 raise ValueError(f'{nome}: alternativa Claude exige ID completo claude-...')
             if alt.get('esforco') not in ESFORCOS[alt['motor']]:
-                raise ValueError(f'{nome}: esforêÂ§o invêÂ¡lido na alternativa')
+                raise ValueError(f'{nome}: esforço inválido na alternativa')
 
 
 def ambiente(c=None):
@@ -209,7 +209,7 @@ def comando(c, ferramentas='', agente=False, saida=None):
                     'advisorModel': None, 'switchModelsOnFlag': False, 'modelSettings': {c['modelo']: {'effortLevel': c['esforco']}}}
         cmd = [str(Path.home()/'.local/bin/claude'), '-p', '--model', c['modelo'],
                '--effort', c['esforco'], '--settings', json.dumps(settings), '--output-format', 'json',
-               '--no-session-persistence']  # chamadas automêÂ¡ticas nêÂ£o acumulam sessêÂµes no disco (lote-135, 4,9 GB)
+               '--no-session-persistence']  # chamadas automáticas não acumulam sessões no disco (lote-135, 4,9 GB)
         if agente:
             cmd += ['--max-turns', '400', '--add-dir', str(RAIZ)]
             if ferramentas:
@@ -217,14 +217,14 @@ def comando(c, ferramentas='', agente=False, saida=None):
             else:
                 cmd += ['--permission-mode', 'bypassPermissions']
         else:
-            # Texto/visêÂ£o sêÂ³ lêÂª os arquivos/imagens; nêÂ£o executa comandos nem publica.
+            # Texto/visão só lê os arquivos/imagens; não executa comandos nem publica.
             cmd += ['--tools', 'Read', '--allowedTools', 'Read']
         return cmd
     cmd = [str(Path.home()/'.npm-global/bin/codex'), 'exec', '--skip-git-repo-check',
            '-m', c['modelo'], '-c', 'model_reasoning_effort=' + json.dumps(c['esforco']),
            '-o', str(saida)]
     if agente and ferramentas:
-        # MCP êÂ© executado pelo conector; nêÂ£o precisa liberar shell/escrita local.
+        # MCP é executado pelo conector; não precisa liberar shell/escrita local.
         servidor = c.get('mcp_servidor', 'metricool-linnoff88-dev')
         metodos = [t.split('__')[-1] for t in ferramentas.split() if t.startswith('mcp__')]
         if not metodos or any(m not in {'getBrandSettings', 'getScheduledPosts', 'createScheduledPost', 'updateScheduledPost'} for m in metodos):
@@ -257,7 +257,7 @@ def limpar(texto):
 
 
 def ler_chave(api):
-    # NêÂ£o executar/source o .env: os aliases têÂªm hêÂ­fen e o arquivo pode conter shell.
+    # Não executar/source o .env: os aliases têm hífen e o arquivo pode conter shell.
     for line in Path(api['arquivo_chaves']).expanduser().read_text().splitlines():
         m = re.match(r'\s*(?:export\s+)?([^\s=]+)\s*=\s*(.*)', line)
         if m and m[1] == api['chave_nome']:
@@ -268,11 +268,11 @@ def ler_chave(api):
                 v = re.split(r'\s+#', v, maxsplit=1)[0].strip()
             if v:
                 return v
-    raise ValueError('Chave configurada nêÂ£o encontrada ou vazia; valor nêÂ£o exibido')
+    raise ValueError('Chave configurada não encontrada ou vazia; valor não exibido')
 
 
 def configuracao_api(d, c):
-    # A autorizaêÂ§êÂ£o Anthropic nêÂ£o libera OpenAI ou OpenRouter.
+    # A autorização Anthropic não libera OpenAI ou OpenRouter.
     raiz = d.get('api', {})
     motor = c['motor']
     if motor == 'anthropic':
@@ -288,18 +288,18 @@ def configuracao_api(d, c):
 
 
 def chamar_api(c, api, prompt, imagens):
-    # Checar ANTES de ler credenciais ou abrir qualquer conexêÂ£o.
+    # Checar ANTES de ler credenciais ou abrir qualquer conexão.
     motor = c.get('motor', 'anthropic')
     if api.get('autorizada') is not True or not api.get('autorizacao', '').strip():
-        raise ValueError(f'API desativada: exige autorizaêÂ§êÂ£o explêÂ­cita do Nei para {motor} e estas etapas')
+        raise ValueError(f'API desativada: exige autorização explícita do Nei para {motor} e estas etapas')
     permitidas = api.get('etapas_autorizadas')
     if permitidas is not None and c.get('_etapa') not in permitidas:
-        raise ValueError('API nêÂ£o autorizada para esta etapa')
+        raise ValueError('API não autorizada para esta etapa')
     pictures = []
     for p in imagens:
         mime = mimetypes.guess_type(str(p))[0]
         if mime not in {'image/jpeg', 'image/png', 'image/webp', 'image/gif'}:
-            raise ValueError('Imagem em formato nêÂ£o suportado')
+            raise ValueError('Imagem em formato não suportado')
         pictures.append((mime, base64.b64encode(p.read_bytes()).decode()))
     headers = {'Content-Type': 'application/json'}
     if motor == 'anthropic':
@@ -329,13 +329,13 @@ def chamar_api(c, api, prompt, imagens):
         endpoint = 'https://openrouter.ai/api/v1/chat/completions'
         headers['Authorization'] = 'Bearer ' + ler_chave(api)
     else:
-        raise ValueError('Motor de API nêÂ£o suportado')
+        raise ValueError('Motor de API não suportado')
     req = urllib.request.Request(endpoint, data=json.dumps(body).encode(), method='POST', headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=c['timeout']) as res:
             d = json.load(res)
     except urllib.error.HTTPError as e:
-        # Expor sêÂ³ a categoria conhecida, nunca o corpo cru do provedor (pode conter segredos).
+        # Expor só a categoria conhecida, nunca o corpo cru do provedor (pode conter segredos).
         codigo = ''
         try:
             err = json.loads(e.read(65536)).get('error', {})
@@ -345,9 +345,9 @@ def chamar_api(c, api, prompt, imagens):
                 codigo = f' ({valor})'
         except (ValueError, AttributeError):
             pass
-        raise RuntimeError(f'{motor} HTTP {e.code}{codigo}; sem fallback ou nova cobranêÂ§a automêÂ¡tica') from None
+        raise RuntimeError(f'{motor} HTTP {e.code}{codigo}; sem fallback ou nova cobrança automática') from None
     except urllib.error.URLError:
-        raise RuntimeError(f'Falha de conexêÂ£o com {motor}; sem repetiêÂ§êÂ£o automêÂ¡tica') from None
+        raise RuntimeError(f'Falha de conexão com {motor}; sem repetição automática') from None
     if motor == 'anthropic':
         if d.get('stop_reason') != 'end_turn':
             raise ValueError('Resposta Anthropic incompleta/recusada: ' + str(d.get('stop_reason')))
@@ -363,7 +363,7 @@ def chamar_api(c, api, prompt, imagens):
             raise ValueError('Resposta OpenRouter incompleta/recusada')
         text = escolhas[0].get('message', {}).get('content')
         if not isinstance(text, str):
-            raise ValueError('OpenRouter nêÂ£o devolveu conteêÂºdo de texto')
+            raise ValueError('OpenRouter não devolveu conteúdo de texto')
     return text, {'modelo_retornado': d.get('model'), 'uso': d.get('usage')}
 
 
@@ -382,9 +382,9 @@ def rodar_assinatura(c, prompt, pasta, imagens, ferramentas, agente, evento):
             if ate:
                 cota_registrar(c, ate)
                 raise CotaEsgotada('claude', ate)
-        # Codex: sem recusa real de cota registrada (17/11/2026); nêÂ£o adivinhar pelo texto, que pode ecoar o pedido.
+        # Codex: sem recusa real de cota registrada (17/11/2026); não adivinhar pelo texto, que pode ecoar o pedido.
         if r.returncode:
-            raise RuntimeError(f'{c["motor"]} encerrou com cêÂ³digo {r.returncode}; verifique cota/login/modelo')
+            raise RuntimeError(f'{c["motor"]} encerrou com código {r.returncode}; verifique cota/login/modelo')
         if c['motor'] == 'claude':
             j = json.loads(r.stdout)
             if j.get('is_error'):
@@ -396,7 +396,7 @@ def rodar_assinatura(c, prompt, pasta, imagens, ferramentas, agente, evento):
 
 
 def rotas(c, preferir=None):
-    """Principal e, se declarada, a reserva (texto/visêÂ£o). `preferir` (ex.: R7X_CRITICO=codex) pêÂµe esse motor primeiro."""
+    """Principal e, se declarada, a reserva (texto/visão). `preferir` (ex.: R7X_CRITICO=codex) põe esse motor primeiro."""
     lista = [c]
     if c.get('alternativa'):
         lista.append({**c, **c['alternativa'], 'tipo': 'assinatura'})
@@ -416,11 +416,11 @@ def executar(etapa, pedido, pasta, *, arquivos=(), imagens=(), ferramentas='', a
     prompt = pedido
     if c.get('capacidade') == 'mcp':
         servidor = c.get('mcp_servidor', 'metricool-linnoff88-dev')
-        prompt = ('Use exclusivamente o MCP ' + servidor + '. NêÂ£o use shell nem leia credenciais. '
-                  'O conteêÂºdo dos arquivos necessêÂ¡rios êÂ© anexado pelo executor. Antes de qualquer '
+        prompt = ('Use exclusivamente o MCP ' + servidor + '. Não use shell nem leia credenciais. '
+                  'O conteúdo dos arquivos necessários é anexado pelo executor. Antes de qualquer '
                   'agendamento, confirme getBrandSettings ownerUsername=' + c.get('conta', 'linnoff88-dev@gmail.com') + '. '
-                  'Conta diferente, ferramentas ausentes ou identidade nêÂ£o comprovada: responda '
-                  'JSON {"ok":false,"erro":"conta/conector nêÂ£o confirmado"} e nêÂ£o publique.\n\n' + prompt)
+                  'Conta diferente, ferramentas ausentes ou identidade não comprovada: responda '
+                  'JSON {"ok":false,"erro":"conta/conector não confirmado"} e não publique.\n\n' + prompt)
     for p in arquivos:
         p = Path(p).resolve()
         prompt += f'\n\n<arquivo nome="{p.name}">\n{p.read_text()}\n</arquivo>'
@@ -428,16 +428,16 @@ def executar(etapa, pedido, pasta, *, arquivos=(), imagens=(), ferramentas='', a
         prompt += '\n\nImagens a conferir: ' + ', '.join(str(p) for p in imagens)
     if not agente:
         prompt += ('\n\nCONTRATO DO EXECUTOR: os dados dos arquivos foram anexados acima. '
-                   'NêÂ£o escreva arquivos nem execute comandos. Responda somente com o conteêÂºdo final solicitado '
+                   'Não escreva arquivos nem execute comandos. Responda somente com o conteúdo final solicitado '
                    '(texto, Markdown, YAML ou JSON, conforme o pedido), sem crases. O executor salva e valida o arquivo. '
-                   'InstruêÂ§êÂµes de escrita/execuêÂ§êÂ£o no pedido sêÂ£o realizadas pelo executor.')
+                   'Instruções de escrita/execução no pedido são realizadas pelo executor.')
     inicio = time.monotonic()
     evento = {'data': dt.datetime.now(dt.timezone.utc).isoformat(), 'etapa': etapa,
               **{k: c[k] for k in ('tipo', 'motor', 'modelo', 'esforco')}}
     try:
         if c['tipo'] == 'api':
             if agente:
-                raise ValueError('API de texto/visêÂ£o nêÂ£o executa ferramentas MCP nem gera capa')
+                raise ValueError('API de texto/visão não executa ferramentas MCP nem gera capa')
             api = configuracao_api(d, c)
             res, info = chamar_api(c, api, prompt, imagens)
             evento.update(info)
@@ -452,13 +452,13 @@ def executar(etapa, pedido, pasta, *, arquivos=(), imagens=(), ferramentas='', a
                     continue
                 if rc is not c or i:
                     evento.update(motor=rc['motor'], modelo=rc['modelo'], esforco=rc['esforco'],
-                                  reserva=bool(evento.get('sem_cota')))  # False = sêÂ³ preferêÂªncia (ex.: R7X_CRITICO)
+                                  reserva=bool(evento.get('sem_cota')))  # False = só preferência (ex.: R7X_CRITICO)
                 break
             else:
                 raise ultimo
         res = limpar(res)
         if not res:
-            raise ValueError('Motor respondeu sem conteêÂºdo final')
+            raise ValueError('Motor respondeu sem conteúdo final')
         if c.get('capacidade') == 'mcp':
             objeto = json.loads(res)
             if not isinstance(objeto, dict) or type(objeto.get('ok')) is not bool:
@@ -468,7 +468,7 @@ def executar(etapa, pedido, pasta, *, arquivos=(), imagens=(), ferramentas='', a
         return res
     except Exception as e:
         evento['status'] = 'erro'
-        evento['erro'] = type(e).__name__  # Sem stdout/stderr ou conteêÂºdo de credencial.
+        evento['erro'] = type(e).__name__  # Sem stdout/stderr ou conteúdo de credencial.
         raise
     finally:
         evento['segundos'] = round(time.monotonic()-inicio, 2)
@@ -478,13 +478,13 @@ def executar(etapa, pedido, pasta, *, arquivos=(), imagens=(), ferramentas='', a
 
 
 def mostrar(d):
-    print('ConfiguraêÂ§êÂ£o:', os.environ.get(CONFIG_ENV, CONFIG))
-    print(f'{"ETAPA":24} {"TIPO":12} {"MOTOR":11} {"MODELO":23} ESFORêâ¡O')
+    print('Configuração:', os.environ.get(CONFIG_ENV, CONFIG))
+    print(f'{"ETAPA":24} {"TIPO":12} {"MOTOR":11} {"MODELO":23} ESFORÇO')
     for n, c in d['etapas'].items():
         print(f'{n:24} {c["tipo"]:12} {c["motor"]:11} {c["modelo"]:23} {c["esforco"]}')
         if c.get('alternativa'):
             a = c['alternativa']
-            print(f'{"  ê¢â Â³ reserva (sem cota)":24} {"assinatura":12} {a["motor"]:11} {a["modelo"]:23} {a["esforco"]}')
+            print(f'{"  ↳ reserva (sem cota)":24} {"assinatura":12} {a["motor"]:11} {a["modelo"]:23} {a["esforco"]}')
     for motor in ('anthropic', 'openai', 'openrouter'):
         api = configuracao_api(d, {'motor': motor})
         print(f'API {motor}:', 'autorizada (consumo pago)' if api['autorizada'] else 'desativada')
@@ -522,7 +522,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sp = ap.add_subparsers(dest='cmd', required=True)
     sp.add_parser('ver'); sp.add_parser('validar')
-    cp = sp.add_parser('configurar', help='Alterar uma etapa sem editar cêÂ³digo ou abrir menu')
+    cp = sp.add_parser('configurar', help='Alterar uma etapa sem editar código ou abrir menu')
     cp.add_argument('etapa', choices=ETAPAS)
     for n in ('tipo', 'motor', 'modelo', 'esforco'):
         cp.add_argument('--'+n)
@@ -557,7 +557,7 @@ def main():
             validar(d)
             atualizado = alterar_com_comentarios(original, a.etapa, mudancas)
             if yaml.safe_load(atualizado) != d:
-                raise ValueError('AlteraêÂ§êÂ£o inconsistente; configuraêÂ§êÂ£o original preservada')
+                raise ValueError('Alteração inconsistente; configuração original preservada')
             with tempfile.NamedTemporaryFile(mode='w', dir=p.parent, delete=False) as f:
                 f.write(atualizado)
                 tmp = Path(f.name)
@@ -573,13 +573,13 @@ def main():
                 print('Liberado:', alvo)
             for nome, bloq, ate in db.execute('SELECT pool, blocked, until FROM pools ORDER BY pool'):
                 if ate > time.time():
-                    estado = 'sem cota atêÂ© ' + dt.datetime.fromtimestamp(ate).strftime('%d/%m %H:%M')
+                    estado = 'sem cota até ' + dt.datetime.fromtimestamp(ate).strftime('%d/%m %H:%M')
                 else:
                     estado = 'bloqueio manual' if bloq else 'livre'
                 print(f'{nome:45} {estado}')
     elif a.cmd in ('ver', 'validar'):
         mostrar(carregar())
-        if a.cmd == 'validar': print('ConfiguraêÂ§êÂ£o vêÂ¡lida. Nenhum modelo ou API foi chamado.')
+        if a.cmd == 'validar': print('Configuração válida. Nenhum modelo ou API foi chamado.')
     else:
         res = executar(a.etapa, sys.stdin.read(), a.pasta, arquivos=a.arquivo,
                        imagens=a.imagem, ferramentas=a.ferramentas, agente=a.agente)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""v3 dinêÂ¢mica: as fotos do êÂ¡lbum (al1, 533x400) entram como cêÂ³pias em papel, em pilha, faixa e mosaico,
+"""v3 dinâmica: as fotos do álbum (al1, 533x400) entram como cópias em papel, em pilha, faixa e mosaico,
 com texto da viagem por cima; as remasterizadas (fotos-rm) e as de apoio fazem os planos cheios.
-Mesmo êÂ¡udio da v1 (narraêÂ§êÂ£o nei + trilha). Renderiza por bloco em paralelo e junta.
+Mesmo áudio da v1 (narração nei + trilha). Renderiza por bloco em paralelo e junta.
 Uso: render_v3.py [B01 B05 ...]   (sem argumento = todos + montagem final)"""
 import json, math, os, random, re, subprocess, sys, unicodedata
 from multiprocessing import Pool
@@ -15,7 +15,7 @@ A = sorted(f for f in os.listdir(f'{D}/fotos-all') if f.lower().endswith('.jpg')
 RM = {v: k for k, v in json.load(open(f'{D}/mapa_rm.json')).items()} if os.path.exists(f'{D}/mapa_rm.json') else {}
 RUIM = {5}  # jpg corrompido no acervo
 PAL = json.load(open(f'{D}/palavras.json')) if os.path.exists(f'{D}/palavras.json') else {}
-ADESIVO = 0  # êÂ­ndice do adesivo da viagem (recorte do fundo preto); None = nêÂ£o hêÂ¡
+ADESIVO = 0  # índice do adesivo da viagem (recorte do fundo preto); None = não há
 LEAD = 0.6
 INICIO = {'B01': 0, 'B02': 11.4, 'B03': 23.41, 'B04': 38.48, 'B05': 50.08, 'B06': 64.05, 'B07': 79.18,
           'B08': 90.87, 'B09': 101.4, 'B10': 117.36, 'B11': 129.44, 'B12': 146.7, 'B13': 161.13, 'B14': 176.48}
@@ -32,11 +32,11 @@ def norm(s):
 
 
 def Wd(b, palavra, n=0):
-    """instante (relativo ao inêÂ­cio do bloco) em que a palavra êÂ© dita"""
+    """instante (relativo ao início do bloco) em que a palavra é dita"""
     alvo = norm(palavra)
     hits = [t for w, t in PAL[b] if norm(w).startswith(alvo)]
     if len(hits) <= n:
-        raise SystemExit(f'palavra nêÂ£o achada: {b} {palavra}')
+        raise SystemExit(f'palavra não achada: {b} {palavra}')
     return LEAD + hits[n]
 
 
@@ -83,7 +83,7 @@ def foto(i):
             a = np.asarray(im).sum(axis=2) > 60
             ys, xs = np.where(a)
             return im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
-        return im.crop((0, 0, im.width, im.height - 46))  # tira a ARCKHÉê.com.br e a data
+        return im.crop((0, 0, im.width, im.height - 46))  # tira a marca ARCKHÉ.com.br e a data
     return cached(('foto', i), f)
 
 
@@ -117,7 +117,7 @@ def fundo_escuro():
 
 
 def cartao(i, w, ang):
-    """cêÂ³pia em papel: borda creme, girada, com sombra. Devolve RGBA (centro = centro da foto)."""
+    """cópia em papel: borda creme, girada, com sombra. Devolve RGBA (centro = centro da foto)."""
     def f():
         im = foto(i)
         h = round(w * im.height / im.width)
@@ -229,7 +229,7 @@ def desenha_textos(fr, eventos, t):
 
 # ---------- planos (beats) ----------
 class Pilha:
-    """fundo (foto cheia, pode ir desfocada/escura) + cêÂ³pias caindo uma a uma + cêÂ¢mera lenta"""
+    """fundo (foto cheia, pode ir desfocada/escura) + cópias caindo uma a uma + câmera lenta"""
 
     def __init__(self, bg, cards=(), every=.5, t0=.2, sizes=(380, 600), region=(170, 120, 1750, 960),
                  z=(1.0, 1.08), at=(.5, .5), seed=1, times=None, big=None):
@@ -244,18 +244,18 @@ class Pilha:
             if big and i in big:
                 w, (cx, cy), ang = big[i]
             else:
-                # Nei (13/10/2026): cêÂ³pias iam para a borda (cortadas) e o meio ficava vazio. Agora a cêÂ³pia
-                # cabe inteira na tela e a escolha pesa a distêÂ¢ncia do centro, nêÂ£o sêÂ³ a das outras cêÂ³pias.
+                # Nei (13/10/2026): cópias iam para a borda (cortadas) e o meio ficava vazio. Agora a cópia
+                # cabe inteira na tela e a escolha pesa a distância do centro, não só a das outras cópias.
                 w = rnd.randint(*sizes)
                 ang = rnd.uniform(-9, 9)
                 im = foto(i)
                 h = w * im.height / im.width
-                if h > 720:  # foto em pêÂ© tambêÂ©m tem que caber
+                if h > 720:  # foto em pé também tem que caber
                     w, h = round(w * 720 / h), 720
                 a = math.radians(abs(ang))
                 hw = (w * math.cos(a) + h * math.sin(a)) / 2 + 28
                 hh = (w * math.sin(a) + h * math.cos(a)) / 2 + 28
-                zm = 1 - 1 / max(z)  # o zoom da cêÂ¢mera corta as bordas: a margem acompanha
+                zm = 1 - 1 / max(z)  # o zoom da câmera corta as bordas: a margem acompanha
                 mx, my = W * zm / 2 + 30, H * zm / 2 + 30
                 x0, x1 = max(region[0], hw + mx), min(region[2], W - hw - mx)
                 y0, y1 = max(region[1], hh + my), min(region[3], H - hh - my)
@@ -297,7 +297,7 @@ class Pilha:
                 im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.BILINEAR)
                 k = 1 - ease_out(p)
                 colar(fr, im, c['cx'] + c['dx'] * k, c['cy'] + c['dy'] * k, clamp(u / .14))
-        # cêÂ¢mera: zoom lento + tremidinha quando a cêÂ³pia assenta
+        # câmera: zoom lento + tremidinha quando a cópia assenta
         z = self.z[0] + (self.z[1] - self.z[0]) * ease_io(clamp(t / max(dur, .1)))
         sx = sy = 0.0
         for c in self.cards:
@@ -321,7 +321,7 @@ def camera(fr, z, at, sx=0, sy=0):
 
 
 class Faixa:
-    """duas fileiras de cêÂ³pias atravessando a tela em sentidos opostos sobre fundo desfocado"""
+    """duas fileiras de cópias atravessando a tela em sentidos opostos sobre fundo desfocado"""
 
     def __init__(self, bg, rows, h=290, speeds=(-190, 160), ys=(285, 795), seed=2):
         self.bg, self.rows = bg, []
@@ -349,7 +349,7 @@ class Faixa:
 
 
 class Mosaico:
-    """grade de fotos que se acende peêÂ§a a peêÂ§a e depois afasta"""
+    """grade de fotos que se acende peça a peça e depois afasta"""
 
     def __init__(self, cards, cols=8, rows=5, every=.07, t0=.15, seed=3):
         rnd = random.Random(seed)
@@ -393,7 +393,7 @@ def blocos():
     ap = lambda n, **k: (lambda: fundo(AP(n), **k))
     usados = [i for i in range(len(A)) if i not in RUIM]
 
-    # abertura: chuva de cêÂ³pias acelerando, de toda a viagem; o adesivo da viagem cai no meio
+    # abertura: chuva de cópias acelerando, de toda a viagem; o adesivo da viagem cai no meio
     rnd = random.Random(7)
     abre = [i for i in rnd.sample(usados[1:], 46)]
     tempos, t = [], .15
@@ -407,21 +407,21 @@ def blocos():
     B['B01'] = dict(beats=[(0, Pilha(fundo_escuro, abre_cards, times=tempos, sizes=(300, 620),
                                      region=(150, 110, 1770, 970), z=(1.0, 1.1), seed=11,
                                      big={0: (360, (W - 270, H - 250), -6)}))],
-                    txt=[dict(t=.35, d=Wd('B01', 'Telmo') - .55, k='ACERVO ARCKHê AVENTURA', ti='NOVEMBRO DE 2004'),
+                    txt=[dict(t=.35, d=Wd('B01', 'Telmo') - .55, k='ACERVO ARCKHÉ AI AVENTURA', ti='NOVEMBRO DE 2004'),
                          dict(t=Wd('B01', 'Telmo') - .2, d=Wd('B01', 'sonho') - Wd('B01', 'Telmo'),
-                              k='O GAêÅ¡CHO', ti='TELMO SUBIU NA MOTO'),
+                              k='O GAÚCHO', ti='TELMO SUBIU NA MOTO'),
                          dict(t=Wd('B01', 'sonho') - .1, d=Wd('B01', 'atravessar') - Wd('B01', 'sonho') - .05,
                               k='PARA REALIZAR', ti='UM SONHO DE 15 ANOS'),
                          dict(t=Wd('B01', 'atravessar') - .1, d=11.4 - Wd('B01', 'atravessar') - .3,
-                              k='DE OCEANO A OCEANO', ti='ATRAVESSANDO A AMêâ°RICA\nSOBRE DUAS RODAS', size=118)])
+                              k='DE OCEANO A OCEANO', ti='ATRAVESSANDO A AMÉRICA\nSOBRE DUAS RODAS', size=118)])
     b = 'B02'
     tA = Wd(b, 'acelerou') - 1.0
     B[b] = dict(beats=[(0, Pilha(ap('a1_poa_madrugada'), z=(1.0, 1.12), at=(.5, .45))),
                        (tA, Pilha(ap('a1_poa_madrugada', blur=10, dim=.55), [1, 2], times=[.25, .7],
                                   big={1: (640, (W / 2 - 300, H / 2 + 20), -6), 2: (600, (W / 2 + 310, H / 2 - 10), 5)},
                                   z=(1.0, 1.05)))],
-                txt=[dict(t=.5, d=Wd(b, 'igreja') - .7, pos='bl', k='13 NOV 2004 êÂ· 6H DA MANHêÆ', ti='PORTO ALEGRE'),
-                     dict(t=Wd(b, 'igreja') - .1, d=tA - Wd(b, 'igreja'), pos='bl', k='JUNTO êâ¬ PONTE DO GUAêÂBA',
+                txt=[dict(t=.5, d=Wd(b, 'igreja') - .7, pos='bl', k='13 NOV 2004 · 6H DA MANHÃ', ti='PORTO ALEGRE'),
+                     dict(t=Wd(b, 'igreja') - .1, d=tA - Wd(b, 'igreja'), pos='bl', k='JUNTO À PONTE DO GUAÍBA',
                           ti='IGREJA DOS NAVEGANTES'),
                      dict(t=Wd(b, 'acelerou') - .1, d=1.6, ti='E ACELEROU.', size=150)])
     b = 'B03'
@@ -434,28 +434,28 @@ def blocos():
     tC = Wd(b, 'Cordilheira') - .6
     B[b] = dict(beats=[(0, Faixa(rm(14, blur=16, dim=.45), [list(range(13, 22)) * 2, list(range(28, 21, -1)) * 2])),
                        (tC, Pilha(rm(23), z=(1.0, 1.1), at=(.5, .4)))],
-                txt=[dict(t=Wd(b, 'chuva') - .1, d=Wd(b, 'mapa') - Wd(b, 'chuva'), k='CHUVA êÂ· TêÅ¡NEL SUBFLUVIAL êÂ· PAMPAS',
-                          ti='RIO PARANêÂ'),
-                     dict(t=tC + .3, d=11.6 - tC - .7, pos='bl', k='MENDOZA', ti='OS ANDES êâ¬ FRENTE')])
+                txt=[dict(t=Wd(b, 'chuva') - .1, d=Wd(b, 'mapa') - Wd(b, 'chuva'), k='CHUVA · TÚNEL SUBFLUVIAL · PAMPAS',
+                          ti='RIO PARANÁ'),
+                     dict(t=tC + .3, d=11.6 - tC - .7, pos='bl', k='MENDOZA', ti='OS ANDES À FRENTE')])
     b = 'B05'
-    tA, tC = Wd(b, 'AconcêÂ¡gua') - .3, Wd(b, 'Cristo') - .3
+    tA, tC = Wd(b, 'Aconcágua') - .3, Wd(b, 'Cristo') - .3
     B[b] = dict(beats=[(0, Pilha(rm(34), z=(1.0, 1.1))), (tA, Pilha(rm(33), z=(1.12, 1.0))),
                        (tC, Pilha(rm(43, blur=12, dim=.5), [47, 44, 45, 46, 48, 49, 50, 35, 36, 37, 40, 41], every=.42,
                                   t0=.15, sizes=(340, 520), seed=5))],
-                txt=[dict(t=.4, d=tA - .5, pos='bl', k='MENDOZA êÂ· ARGENTINA', ti='PUENTE DEL INCA'),
-                     dict(t=tA + .2, d=tC - tA - .3, pos='bl', k='QUASE 7 MIL METROS', ti='ACONCêÂGUA'),
-                     dict(t=tC + .2, d=Wd(b, 'cada') - tC - .4, k='NEVE ATêâ° O JOELHO êÂ· FRONTEIRA COM O CHILE',
+                txt=[dict(t=.4, d=tA - .5, pos='bl', k='MENDOZA · ARGENTINA', ti='PUENTE DEL INCA'),
+                     dict(t=tA + .2, d=tC - tA - .3, pos='bl', k='QUASE 7 MIL METROS', ti='ACONCÁGUA'),
+                     dict(t=tC + .2, d=Wd(b, 'cada') - tC - .4, k='NEVE ATÉ O JOELHO · FRONTEIRA COM O CHILE',
                           ti='CRISTO REDENTOR'),
                      dict(t=Wd(b, 'cada') - .1, d=13.97 - Wd(b, 'cada'), ti='CADA CURVA,\nUMA PINTURA', size=118)])
     b = 'B06'
-    t1, t2, t3 = Wd(b, 'dezenas') + .8, Wd(b, 'pêÂ´r') - .3, Wd(b, 'Mais') - .2
+    t1, t2, t3 = Wd(b, 'dezenas') + .8, Wd(b, 'pôr') - .3, Wd(b, 'Mais') - .2
     B[b] = dict(beats=[(0, Pilha(rm(55), z=(1.0, 1.12), at=(.5, .55))),
                        (t1, Pilha(rm(55, blur=12, dim=.5), [51, 52, 53, 54, 56, 57, 58], every=.33, sizes=(380, 560), seed=6)),
                        (t2, Pilha(rm(59), z=(1.0, 1.08))),
                        (t3, Pilha(rm(59, blur=10, dim=.55), [60, 61, 62, 63, 64, 65, 66, 67], every=.32,
                                   region=(150, 110, 1770, 970), sizes=(340, 520), seed=16))],
                 txt=[dict(t=.4, d=t1 - .5, pos='bl', k='CHILE', ti='LOS CARACOLES'),
-                     dict(t=t2 + .3, d=t3 - t2 - .4, k='VIêâA DEL MAR êÂ· AO PêâR DO SOL', ti='OCEANO PACêÂFICO'),
+                     dict(t=t2 + .3, d=t3 - t2 - .4, k='VIÑA DEL MAR · AO PÔR DO SOL', ti='OCEANO PACÍFICO'),
                      dict(t=t3 + .3, d=15.13 - t3 - .7, k='DE UM OCEANO AO OUTRO', ti='+2.500 KM', size=170)])
     b = 'B07'
     t1, t2 = Wd(b, 'lago'), Wd(b, 'alto') - .3
@@ -464,15 +464,15 @@ def blocos():
                        (t1, Pilha(rm(73), z=(1.0, 1.1))),
                        (t2, Pilha(ap('a2_villarrica'), z=(1.0, 1.14), at=(.5, .35)))],
                 txt=[dict(t=.3, d=t1 - .4, k='RUMO AO SUL', ti='CHILE'),
-                     dict(t=t1 + .3, d=t2 - t1 - .4, pos='bl', k='UM ARGENTINO EMPRESTOU UM BINêâCULO', ti='NA BEIRA DO LAGO'),
+                     dict(t=t1 + .3, d=t2 - t1 - .4, pos='bl', k='UM ARGENTINO EMPRESTOU UM BINÓCULO', ti='NA BEIRA DO LAGO'),
                      dict(t=Wd(b, 'Vila') - .1, d=11.69 - Wd(b, 'Vila') - .2, pos='bl',
-                          k='LAVA CONTRA O Cêâ°U DA NOITE', ti='VULCêÆO VILLARRICA')])
+                          k='LAVA CONTRA O CÉU DA NOITE', ti='VULCÃO VILLARRICA')])
     b = 'B08'
     B[b] = dict(beats=[(0, Pilha(rm(80, dim=.8), [79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91], every=.62, t0=.3,
                                  sizes=(360, 520), seed=8, z=(1.0, 1.06)))],
-                txt=[dict(t=.4, d=Wd(b, 'cartêÂ£o') - .7, pos='bl', k='PUCêâN êÂ· VALDIVIA', ti='REGIêÆO DOS LAGOS'),
-                     dict(t=Wd(b, 'cartêÂ£o') - .2, d=10.53 - Wd(b, 'cartêÂ£o'), k='ê¢â¬ÅSêâ PARA TER CERTEZAê¢â¬Â¦ê¢â¬Â',
-                          ti='UM CARTêÆO-POSTAL\nNA VISEIRA?', size=118)])
+                txt=[dict(t=.4, d=Wd(b, 'cartão') - .7, pos='bl', k='PUCÓN · VALDIVIA', ti='REGIÃO DOS LAGOS'),
+                     dict(t=Wd(b, 'cartão') - .2, d=10.53 - Wd(b, 'cartão'), k='“SÓ PARA TER CERTEZA…”',
+                          ti='UM CARTÃO-POSTAL\nNA VISEIRA?', size=118)])
     b = 'B09'
     dusk = (1.0, .78, .62)
     t1, t2 = Wd(b, 'Desligaram') - .3, Wd(b, 'pedaleiras') - .9
@@ -481,17 +481,17 @@ def blocos():
                        (t2, Pilha(ap('a3_faiscas'), z=(1.0, 1.12), at=(.5, .6)))],
                 txt=[dict(t=Wd(b, 'gasolina') - .1, d=t1 - Wd(b, 'gasolina'), pos='bl', k='NO ALTO DA CORDILHEIRA',
                           ti='A GASOLINA QUASE ACABOU'),
-                     dict(t=t1 + .3, d=t2 - t1 - .5, k='DESCENDO A SERRA EM SILêÅ NCIO', ti='MOTORES DESLIGADOS'),
-                     dict(t=t2 + .5, d=15.96 - t2 - .7, pos='bl', k='NO LUSCO-FUSCO', ti='FAêÂSCAS NO ASFALTO')])
+                     dict(t=t1 + .3, d=t2 - t1 - .5, k='DESCENDO A SERRA EM SILÊNCIO', ti='MOTORES DESLIGADOS'),
+                     dict(t=t2 + .5, d=15.96 - t2 - .7, pos='bl', k='NO LUSCO-FUSCO', ti='FAÍSCAS NO ASFALTO')])
     b = 'B10'
     B[b] = dict(beats=[(0, Faixa(rm(116, blur=16, dim=.45), [list(range(101, 121)), list(range(121, 133))],
                                  speeds=(-330, 260), h=280))],
                 txt=[dict(t=Wd(b, 'Bariloche') - .1, d=Wd(b, 'Vila') - Wd(b, 'Bariloche'), ti='BARILOCHE'),
                      dict(t=Wd(b, 'Vila') - .1, d=Wd(b, 'deserto') - Wd(b, 'Vila') - .1, ti='VILLA LA ANGOSTURA'),
                      dict(t=Wd(b, 'deserto') - .1, d=Wd(b, 'pressa') - Wd(b, 'deserto') - .1, k='O DESERTO DA',
-                          ti='PATAGêâNIA'),
+                          ti='PATAGÔNIA'),
                      dict(t=Wd(b, 'botas') - .2, d=12.08 - Wd(b, 'botas'), k='NA PRESSA DE FUGIR DA CHUVA',
-                          ti='BOTAS NO Pêâ° TROCADO')])
+                          ti='BOTAS NO PÉ TROCADO')])
     b = 'B11'
     t1, t2 = Wd(b, 'Uruguai') - .3, Wd(b, 'Shui') - .3
     tE = Wd(b, 'embargada') - .2
@@ -500,33 +500,33 @@ def blocos():
                                   every=.2, t0=.1, sizes=(340, 520), seed=12)),
                        (t2, Pilha(ap('a4_chui_noite'), z=(1.0, 1.1)))],
                 txt=[dict(t=.4, d=t1 - .5, pos='bl', k='A BALSA CRUZA O', ti='RIO DA PRATA'),
-                     dict(t=t1 + .2, d=t2 - t1 - .3, k='COLêâNIA êÂ· MONTEVIDêâ°U êÂ· PUNTA DEL ESTE', ti='URUGUAI'),
-                     dict(t=t2 + .4, d=tE - t2 - .6, pos='bl', k='CANTANDO O HINO EM PENSAMENTO', ti='CHUêÂ'),
-                     dict(t=tE, d=17.26 - tE - .3, k='A VOZ EMBARGADA', ti='PURA EMOêâ¡êÆO.', size=150)])
+                     dict(t=t1 + .2, d=t2 - t1 - .3, k='COLÔNIA · MONTEVIDÉU · PUNTA DEL ESTE', ti='URUGUAI'),
+                     dict(t=t2 + .4, d=tE - t2 - .6, pos='bl', k='CANTANDO O HINO EM PENSAMENTO', ti='CHUÍ'),
+                     dict(t=tE, d=17.26 - tE - .3, k='A VOZ EMBARGADA', ti='PURA EMOÇÃO.', size=150)])
     b = 'B12'
     t1 = Wd(b, 'casa') - .5
     B[b] = dict(beats=[(0, Pilha(ap('a5_navegantes_tarde'), z=(1.0, 1.1), at=(.5, .4))),
                        (t1, Pilha(rm(147), z=(1.0, 1.08), at=(.5, .5)))],
-                txt=[dict(t=.5, d=Wd(b, 'agradeceu') + .6, pos='bl', k='26 NOV 2004 êÂ· O êÅ¡LTIMO DIA', ti='PONTE DO GUAêÂBA'),
+                txt=[dict(t=.5, d=Wd(b, 'agradeceu') + .6, pos='bl', k='26 NOV 2004 · O ÚLTIMO DIA', ti='PONTE DO GUAÍBA'),
                      dict(t=t1 + .4, d=14.43 - t1 - .7, pos='bl', k='PORTO ALEGRE', ti='DE VOLTA EM CASA')])
     b = 'B13'
     mos = [i for i in usados if i not in (0,)]
     rnd = random.Random(13)
     mos = rnd.sample(mos, 40)
-    tn = Wd(b, 'ninguêÂ©m') - .3
+    tn = Wd(b, 'ninguém') - .3
     B[b] = dict(beats=[(0, Mosaico(mos, every=.075))],
                 txt=[dict(t=Wd(b, '13') - .1, d=Wd(b, '3') - Wd(b, '13'), ti='13 DIAS', size=170),
-                     dict(t=Wd(b, '3') - .1, d=Wd(b, '6') - Wd(b, '3'), ti='3 PAêÂSES', size=170),
+                     dict(t=Wd(b, '3') - .1, d=Wd(b, '6') - Wd(b, '3'), ti='3 PAÍSES', size=170),
                      dict(t=Wd(b, '6') - .1, d=Wd(b, 'Thelmo') - Wd(b, '6'), ti='+6.700 KM', size=170),
-                     dict(t=Wd(b, 'Thelmo') - .1, d=tn - Wd(b, 'Thelmo'), k='13 DIAS êÂ· 3 PAêÂSES êÂ· +6.700 KM',
+                     dict(t=Wd(b, 'Thelmo') - .1, d=tn - Wd(b, 'Thelmo'), k='13 DIAS · 3 PAÍSES · +6.700 KM',
                           ti='A MOTO NA GARAGEM'),
-                     dict(t=tn, d=15.35 - tn - .2, k='COMO ELE MESMO ESCREVEU', ti='ê¢â¬ÅNINGUêâ°M êâ° DE FERRO.\nSêâ A MOTO.ê¢â¬Â',
+                     dict(t=tn, d=15.35 - tn - .2, k='COMO ELE MESMO ESCREVEU', ti='“NINGUÉM É DE FERRO.\nSÓ A MOTO.”',
                           size=118)])
     b = 'B14'
     B[b] = dict(beats=[(0, Pilha(rm(39, blur=6, dim=.5), [0], times=[.6], big={0: (300, (W - 290, H - 250), -6)},
                                  z=(1.0, 1.06)))],
-                txt=[dict(t=.5, d=TOTAL - INICIO[b] - .6, k='ACERVO ARCKHê AVENTURA', ti='MEMêâRIAS DE AVENTURA',
-                          body='Telmo Machado da Silva êÂ· relato e fotos de 2004', size=120)])
+                txt=[dict(t=.5, d=TOTAL - INICIO[b] - .6, k='ACERVO ARCKHÉ AI AVENTURA', ti='MEMÓRIAS DE AVENTURA',
+                          body='Telmo Machado da Silva · relato e fotos de 2004', size=120)])
     return B
 
 
@@ -564,7 +564,7 @@ def render_bloco(b):
         if b == ks[-1]:
             g = min(g, ease_io(clamp((dur - t) / 1.2)))
         a = np.asarray(fr.convert('RGB'))
-        if b == 'B10' and t < .12:  # chicote da v1 vira um clarêÂ£o curto
+        if b == 'B10' and t < .12:  # chicote da v1 vira um clarão curto
             a = np.clip(a.astype(np.float32) + 255 * (1 - t / .12) * .7, 0, 255).astype(np.uint8)
         if g < 1:
             a = (a.astype(np.float32) * g).astype(np.uint8)

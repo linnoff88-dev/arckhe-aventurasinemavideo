@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Remaster de foto antiga (533x400) pelo Codex image_gen (assinatura), fiel ao original.
-Uso: remaster_codex.py 038 001 054 ...  ê¢â â remaster/<n>.png"""
+Uso: remaster_codex.py 038 001 054 ...  → remaster/<n>.png"""
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
@@ -18,7 +18,7 @@ Save the final image as remaster.png in the current directory and reply only wit
 def run(n):
     d = f'{D}/remaster/work_{n}'; os.makedirs(d, exist_ok=True)
     out = f'{D}/remaster/{n}.png'
-    if os.path.exists(out): return n, 'jêÂ¡ existe'
+    if os.path.exists(out): return n, 'já existe'
     r = subprocess.run(['codex', 'exec', '--skip-git-repo-check', '--dangerously-bypass-approvals-and-sandbox',
                         '-i', f'{D}/fotos-all/{A[int(n)]}', '-'], input=PROMPT, cwd=d,
                        capture_output=True, text=True, timeout=1200)

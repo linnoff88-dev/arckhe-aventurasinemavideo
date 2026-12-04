@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fila de publicaêÂ§êÂ£o das MemêÂ³rias de Aventura (autorizado pelo Nei em 10/10/2026).
-Para cada episêÂ³dio de fila.json: publica no canal do item (padrêÂ£o aventuras = ARCKHê Aventura, desde 10/10/2026; antes lives10) ê¢â â aviso no ARCKHêytbot.
-O e-mail ao assinante NêÆO espera o YouTube (pedido do Nei 10/10): sai na hora com o link de download, por enviar_email.py. O lives10 (canal nêÂ£o verificado) tem teto diêÂ¡rio de upload: com uploadLimitExceeded,
-espera 1 h e tenta de novo, no mêÂ¡ximo 36 vezes. Estado em estado.json (nêÂ£o repete publicaêÂ§êÂ£o nem e-mail).
-Uso: publicar_fila.py [--uma]   (--uma = uma rodada sêÂ³, sem esperar)"""
+"""Fila de publicação das Memórias de Aventura (autorizado pelo Nei em 10/10/2026).
+Para cada episódio de fila.json: publica no canal do item (padrão aventuras = ARCKHê Aventura, desde 10/10/2026; antes lives10) → aviso no ARCKHêytbot.
+O e-mail ao assinante NÃO espera o YouTube (pedido do Nei 10/10): sai na hora com o link de download, por enviar_email.py. O lives10 (canal não verificado) tem teto diário de upload: com uploadLimitExceeded,
+espera 1 h e tenta de novo, no máximo 36 vezes. Estado em estado.json (não repete publicação nem e-mail).
+Uso: publicar_fila.py [--uma]   (--uma = uma rodada só, sem esperar)"""
 import html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -47,7 +47,7 @@ def email(item, yt):
     assert '{' not in txt
     body = ''.join(f'<p>{re.sub(r"(https?://\S+)", r"<a href=\"\1\">\1</a>", html.escape(p).replace(chr(10), "<br>"))}</p>'
                    for p in txt.strip().split('\n\n'))
-    data = {'from': 'Nei êÂ· ARCKHê Aventura <acesso@ARCKHê AI>', 'to': [to], 'reply_to': 'contato@ARCKHê AI',
+    data = {'from': 'Nei · ARCKHê Aventura <acesso@ARCKHê AI>', 'to': [to], 'reply_to': 'contato@ARCKHê AI',
             'subject': item['assunto'], 'text': txt,
             'html': f'<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222">{body}</div>'}
     req = urllib.request.Request('https://api.resend.com/emails', data=json.dumps(data).encode(),
@@ -68,7 +68,7 @@ def rodada():
             p = subprocess.run(['timeout', '1500', './yt-pubx', 'publicar', item['video'], '--canal', canal,
                                 '--plano', item['plano']], cwd=YT, capture_output=True, text=True)
             if 'uploadLimitExceeded' in p.stdout + p.stderr:
-                log(item['ep'], f'limite diêÂ¡rio do {canal}, tento depois')
+                log(item['ep'], f'limite diário do {canal}, tento depois')
                 salvar(e)
                 return False
             s['yt'] = url_publicada(item['video'], canal)
@@ -79,7 +79,7 @@ def rodada():
             log(item['ep'], 'publicado', s['yt'])
             salvar(e)
         if not s.get('avisado'):
-            telegram(f"MemêÂ³rias de Aventura: {item['ep']} publicado no {canal} ({s['yt']}).")
+            telegram(f"Memórias de Aventura: {item['ep']} publicado no {canal} ({s['yt']}).")
             s['avisado'] = True
             salvar(e)
     return True
@@ -88,7 +88,7 @@ def rodada():
 if __name__ == '__main__':
     for n in range(1 if '--uma' in sys.argv else 36):
         if rodada():
-            log('fila concluêÂ­da')
+            log('fila concluída')
             break
         if '--uma' not in sys.argv:
             time.sleep(3600)

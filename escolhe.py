@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Escolhe a prêÂ³xima matêÂ©ria a virar episêÂ³dio e a reserva (status em_producao). Sem IA: regras do PLANO.md.
+"""Escolhe a próxima matéria a virar episódio e a reserva (status em_producao). Sem IA: regras do PLANO.md.
 
-- pendente, relato ê¢â°Â¥ 250 palavras, com êÂ¡lbum; êÂ¡lbum com ê¢â°Â¥ 12 fotos em al1/ (conferido no B2 na hora);
-- nêÂ£o assinante: no mêÂ¡ximo 1 vêÂ­deo por pessoa (ninguêÂ©m da matêÂ©ria pode jêÂ¡ ter aparecido);
+- pendente, relato ≥ 250 palavras, com álbum; álbum com ≥ 12 fotos em al1/ (conferido no B2 na hora);
+- não assinante: no máximo 1 vídeo por pessoa (ninguém da matéria pode já ter aparecido);
 - assinante: 2 em cada 8 (regra de 10/10 adaptada aos 8 por dia de 12/10), se houver;
-- varia o assunto: evita a êÂ¡rea dos 3 êÂºltimos episêÂ³dios.
-SaêÂ­da (stdout): JSON da tarefa {n, idmat, album, slug, notificar, pasta, assunto, area}. Sem candidato: sai 3.
-Uso: escolhe.py [--seco]   (--seco: sêÂ³ mostra, nêÂ£o reserva)
+- varia o assunto: evita a área dos 3 últimos episódios.
+Saída (stdout): JSON da tarefa {n, idmat, album, slug, notificar, pasta, assunto, area}. Sem candidato: sai 3.
+Uso: escolhe.py [--seco]   (--seco: só mostra, não reserva)
 """
 import json
 import os
@@ -21,7 +21,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 P = f"{D}/privado"
 RCLONE = os.path.expanduser("~/projetos/ARCKHêbk/rclone/rclone")
 OUT = os.path.expanduser("~/projetos/output")
-DISCO = "/mnt/hd8t/memorias-aventura"  # / vive em 98%: episêÂ³dio novo mora no HD de 8 TB, com link em output/
+DISCO = "/mnt/hd8t/memorias-aventura"  # / vive em 98%: episódio novo mora no HD de 8 TB, com link em output/
 NEI = 4819
 MIN_FOTOS = 12
 USADOS = ("feito", "produzido", "em_producao")
@@ -72,7 +72,7 @@ def main():
         return not ({p["idf"] for p in c.get("pessoas", [])} - {NEI}) & pessoas_usadas
 
     elegiveis = [c for c in cands if ok(c)]
-    # relato mais rico primeiro; dentro disso, êÂ¡rea diferente das êÂºltimas
+    # relato mais rico primeiro; dentro disso, área diferente das últimas
     elegiveis.sort(key=lambda c: (not (quer_assinante and c.get("assinante")),
                                   c.get("area") in areas_recentes, -min(c.get("palavras", 0), 2500)))
     for c in elegiveis[:60]:

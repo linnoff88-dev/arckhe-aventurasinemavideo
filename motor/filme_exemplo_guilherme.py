@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""MemêÂ³rias de Aventura #6 ê¢â¬â Guilherme Borges: Andes Kids Expedition 2003.
-Motor da v4 do Telmo (render_v3 + render_v4 copiados aqui). Sem relato: sêÂ³ o que as fotos mostram; sem mapa
-(nenhuma cidade aparece escrita nas fotos, sêÂ³ a Ruta Provincial 20).
+"""Memórias de Aventura #6 — Guilherme Borges: Andes Kids Expedition 2003.
+Motor da v4 do Telmo (render_v3 + render_v4 copiados aqui). Sem relato: só o que as fotos mostram; sem mapa
+(nenhuma cidade aparece escrita nas fotos, só a Ruta Provincial 20).
 Uso: filme.py [B01 ...]   (sem argumento = todos + montagem final com trilha.wav)"""
 import json, os, subprocess, sys
 from multiprocessing import Pool
@@ -45,7 +45,7 @@ def blocos():
     bl = lambda i, **k: (lambda: fundo(F(i) if i in RM_OK else f'{D}/fotos-all/{A[i]}', blur=k.get('blur', 14), dim=k.get('dim', .5)))
     B = {}
 
-    b = 'B01'  # chuva de cêÂ³pias da viagem ê¢â â o grupo de jaqueta igual
+    b = 'B01'  # chuva de cópias da viagem → o grupo de jaqueta igual
     ordem = TODAS[::3][:34]
     tempos, t = [], .15
     for k in range(len(ordem)):
@@ -55,18 +55,18 @@ def blocos():
     B[b] = dict(beats=[(0, Pilha(fundo_escuro, ordem, times=tempos, sizes=(300, 540), region=(150, 110, 1770, 970),
                                  z=(1.0, 1.1), seed=61)),
                        (t1, pf(0, 'push', z=(1.03, 1.12)))],
-                txt=[dict(t=.35, d=t1 - .5, k='ACERVO ARCKHê AVENTURA', ti='2003 êÂ· RUMO AOS ANDES', size=110),
-                     dict(t=t1 + .2, d=fim(b) - t1 - .5, pos='bl', k='AS CRIANêâ¡AS NO CARRO', ti='A MESMA JAQUETA')])
+                txt=[dict(t=.35, d=t1 - .5, k='ACERVO ARCKHê AVENTURA', ti='2003 · RUMO AOS ANDES', size=110),
+                     dict(t=t1 + .2, d=fim(b) - t1 - .5, pos='bl', k='AS CRIANÇAS NO CARRO', ti='A MESMA JAQUETA')])
     b = 'B02'  # o nome da viagem e quem fotografou
     t1 = Wd(b, 'quem') - .3
     B[b] = dict(beats=[(0, pf(80, 'pan_r', amt=30))],
                 txt=[dict(t=.4, d=t1 - .5, k='A VIAGEM TINHA NOME', ti='ANDES KIDS\nEXPEDITION', size=128),
                      dict(t=t1 + .2, d=fim(b) - t1 - .5, pos='bl', k='FOTOS DE', ti='GUILHERME BORGES')])
-    b = 'B03'  # nenhum diêÂ¡rio, 154 fotos
+    b = 'B03'  # nenhum diário, 154 fotos
     t1 = Wd(b, '154') - .3
     B[b] = dict(beats=[(0, Mosaico(TODAS * 2, every=.035))],
-                txt=[dict(t=.4, d=t1 - .5, k='NENHUM DIêÂRIO', ti='Sêâ AS FOTOS', size=128),
-                     dict(t=t1, d=fim(b) - t1 - .5, k='E ELAS CONTAM A HISTêâRIA SOZINHAS', ti='154 FOTOS', size=160)])
+                txt=[dict(t=.4, d=t1 - .5, k='NENHUM DIÁRIO', ti='SÓ AS FOTOS', size=128),
+                     dict(t=t1, d=fim(b) - t1 - .5, k='E ELAS CONTAM A HISTÓRIA SOZINHAS', ti='154 FOTOS', size=160)])
     b = 'B04'  # posto, grupo, jantares
     t1 = Wd(b, 'jantares') - .3
     B[b] = dict(beats=[(0, Pilha(bl(0), [0] + MESA[:4], every=.3, sizes=(440, 640), seed=4)),
@@ -80,25 +80,25 @@ def blocos():
                      dict(t=t1 + .2, d=fim(b) - t1 - .5, pos='bl', k='CONQUISTA DEL DESIERTO', ti='UMA RETA SEM FIM')])
     b = 'B06'  # dinossauro
     B[b] = dict(beats=[(0, pf(32, 'push', z=(1.03, 1.14), at=(.5, .45)))],
-                txt=[dict(t=.6, d=fim(b) - 1.0, pos='bl', k='NO CAMINHO', ti='A FOTO DAS CRIANêâ¡AS')])
+                txt=[dict(t=.6, d=fim(b) - 1.0, pos='bl', k='NO CAMINHO', ti='A FOTO DAS CRIANÇAS')])
     b = 'B07'  # os Andes: lagos, neve, barco
     t1, t2 = Wd(b, 'lagos') - .3, Wd(b, 'barco') - .5
     B[b] = dict(beats=[(0, pf(67, 'push', z=(1.03, 1.12))), (t1, Faixa(bl(131), [LAGO[::2] * 2, LAGO[1::2] * 2], h=300, speeds=(-210, 180))),
                        (t2, pf(56, 'pan_l', amt=30))],
-                txt=[dict(t=.4, d=t1 - .5, k='E ENTêÆO', ti='OS ANDES', size=170),
+                txt=[dict(t=.4, d=t1 - .5, k='E ENTÃO', ti='OS ANDES', size=170),
                      dict(t=t1 + .2, d=t2 - t1 - .3, k='LAGOS AZUIS', ti='MONTANHAS\nCOM NEVE', size=118),
                      dict(t=t2 + .2, d=fim(b) - t2 - .5, pos='bl', k='VENTO GELADO NO ROSTO', ti='PASSEIO DE BARCO')])
     b = 'B08'  # neve
     t1 = Wd(b, 'arvores') - .3
     B[b] = dict(beats=[(0, pf(120, 'push', z=(1.03, 1.12))), (t1, Pilha(bl(117), NEVE, every=.28, sizes=(420, 620), seed=8))],
-                txt=[dict(t=.4, d=fim(b) - .9, k='O DEQUE, AS êÂRVORES, OS CASACOS', ti='E A NEVE', size=150)])
-    b = 'B09'  # famêÂ­lia e amigos
+                txt=[dict(t=.4, d=fim(b) - .9, k='O DEQUE, AS ÁRVORES, OS CASACOS', ti='E A NEVE', size=150)])
+    b = 'B09'  # família e amigos
     B[b] = dict(beats=[(0, pf(72, 'push', z=(1.03, 1.1), dim=.9))],
-                txt=[dict(t=.4, d=fim(b) - .9, k='A MELHOR AVENTURA', ti='COM A FAMêÂLIA\nE OS AMIGOS', size=128)])
+                txt=[dict(t=.4, d=fim(b) - .9, k='A MELHOR AVENTURA', ti='COM A FAMÍLIA\nE OS AMIGOS', size=128)])
     b = 'B10'  # fecho
     B[b] = dict(beats=[(0, Mosaico(TODAS * 2, every=.04))],
-                txt=[dict(t=1.2, d=fim(b) - 1.4, k='ACERVO ARCKHê AVENTURA', ti='MEMêâRIAS DE AVENTURA',
-                          body='Andes Kids Expedition 2003 êÂ· fotos de Guilherme Borges', size=120)])
+                txt=[dict(t=1.2, d=fim(b) - 1.4, k='ACERVO ARCKHê AVENTURA', ti='MEMÓRIAS DE AVENTURA',
+                          body='Andes Kids Expedition 2003 · fotos de Guilherme Borges', size=120)])
     return B
 
 

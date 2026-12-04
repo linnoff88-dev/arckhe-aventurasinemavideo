@@ -1,6 +1,6 @@
 # aventurasARCKHÉvideo
 
-[![Adventure Memories](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-aventurasarckhevideo/
+[![Adventure Memories](https://linnoff88-dev.github.io/arckhe-aventurasvideo/guia/)](https://linnoff88-dev.github.io/arckhe-aventurasarckhevideo/
 
 **ðŸ‡§ðŸ‡· [Português](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [Espaê±ol](README.es.md)**
 
@@ -36,7 +36,7 @@ The author of the story receives the video by e-mail.
 | `montar_descricoes.py` | full YouTube description (narration, record, article link) |
 | `enviar_email.py` | e-mail notice to the author (Resend) |
 
-Publishing to YouTube uses [yt-pubx](https://github.com/linnoff88-dev/yt-pubx) (`--canal aventuras`).
+Publishing to YouTube uses [yt-pubx](https://github.com/linnoff88-dev/arckhe-yt-pubx) (`--canal aventuras`).
 
 ## Personal data
 
